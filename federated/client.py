@@ -36,12 +36,15 @@ class FLClient(fl.client.NumPyClient):
         model_name="densenet121",
         attack_type="none",
         attack_factor=1.0,
+        enable_multimodal=True,
     ):
 
+        self.enable_multimodal = enable_multimodal
         self.model = build_model(
             model_name=model_name,
             input_shape=(224, 224, 3),
             num_classes=5,
+            enable_multimodal=enable_multimodal,
         )
 
         self.x_train = x_train

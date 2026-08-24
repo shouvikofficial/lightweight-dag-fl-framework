@@ -110,6 +110,11 @@ def parse_args():
         default=0.01,
         help="FedProx proximal regularization coefficient (default: 0.01)"
     )
+    parser.add_argument(
+        "--image_only",
+        action="store_true",
+        help="Run in Image-Only mode (disables patient metadata)"
+    )
     return parser.parse_args()
 
 
@@ -117,7 +122,7 @@ def parse_args():
 # START CLIENT
 # ============================================
 
-def start_client(client_id, server_address, model_name="densenet121", attack_type="none", attack_factor=1.0, mu=0.01):
+def start_client(client_id, server_address, model_name="densenet121", attack_type="none", attack_factor=1.0, mu=0.01, enable_multimodal=True):
 
     csv_path = os.path.join(DATASET_DIR, f"{client_id}.csv")
 
@@ -141,8 +146,9 @@ def start_client(client_id, server_address, model_name="densenet121", attack_typ
     # LOAD CLIENT DATA
     # ========================================
 
+    mode_str = "IMAGE-ONLY (224x224 Dermoscopy)" if not enable_multimodal else "MULTIMODAL (Image + Metadata)"
     print("=" * 50)
-    print(f"   CLIENT: {client_id.upper()}")
+    print(f"   CLIENT: {client_id.upper()} [{mode_str}]")
     print("=" * 50)
     _log(client_id, f"CSV: {csv_path}")
     _log(client_id, f"Images: {IMAGE_ROOT}")
@@ -154,6 +160,7 @@ def start_client(client_id, server_address, model_name="densenet121", attack_typ
         csv_path=csv_path,
         image_root=IMAGE_ROOT,
         model_name=model_name,
+        enable_multimodal=enable_multimodal,
     )
 
     train_samples = getattr(train_gen, "n", None) or getattr(train_gen, "samples", None)
@@ -199,6 +206,7 @@ def start_client(client_id, server_address, model_name="densenet121", attack_typ
         attack_type=attack_type,
         attack_factor=attack_factor,
         mu=mu,
+        enable_multimodal=enable_multimodal,
     )
 
     _log(client_id, f"Connecting to server at {server_address}...")
@@ -232,4 +240,5 @@ if __name__ == "__main__":
         attack_type=args.attack_type,
         attack_factor=args.attack_factor,
         mu=args.mu,
+        enable_multimodal=not args.image_only,
     )

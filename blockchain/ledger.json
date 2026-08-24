@@ -8797,5 +8797,1333 @@
         ],
         "validated": true,
         "signature": "64c806240553eac937e9e5bedc692bba7ee99e1f6205b0be61a20728cfbb2bc8"
+    },
+    {
+        "transaction_id": "181400c88a5295e4c929af7f395d0710e7384ddbb8c18642588d781036791c19",
+        "client_id": "client_2",
+        "round_number": 1,
+        "model_hash": "f4c19da4c191f08e01617234bd27f3397771adad8ed9523fafa40c6044170588",
+        "accuracy": 0.8375101050929669,
+        "f1_macro": 0.38625534584022353,
+        "roc_auc_ovr": 0.8456780336395802,
+        "timestamp": "2026-08-18T17:39:31",
+        "previous_hash": "a4d3c95f75881da1514cc93cc88045e803965b3fe60fcf815ec09080616a7d0a",
+        "references": [
+            "a4d3c95f75881da1514cc93cc88045e803965b3fe60fcf815ec09080616a7d0a"
+        ],
+        "validated": true,
+        "signature": "e8dcf033d97540ba593b752565caab64e6de4be920ae5a078c59a3c707524822"
+    },
+    {
+        "transaction_id": "17c8f36158bc1c70550589debfe7da84fb40f055e3944ab34314b069365040ad",
+        "client_id": "client_1",
+        "round_number": 1,
+        "model_hash": "f4c19da4c191f08e01617234bd27f3397771adad8ed9523fafa40c6044170588",
+        "accuracy": 0.5768500948766604,
+        "f1_macro": 0.49584877962026297,
+        "roc_auc_ovr": 0.8392119794528232,
+        "timestamp": "2026-08-18T17:50:47",
+        "previous_hash": "a4d3c95f75881da1514cc93cc88045e803965b3fe60fcf815ec09080616a7d0a",
+        "references": [
+            "a4d3c95f75881da1514cc93cc88045e803965b3fe60fcf815ec09080616a7d0a"
+        ],
+        "validated": true,
+        "signature": "9c8fbd15ecc232f7839e09fb562613a78327a023eb0c9377f85432c1920e71de"
+    },
+    {
+        "transaction_id": "3fc73e900feecefe74d1073618d375c3c9079ae517740fa8fb4d06f16e21850c",
+        "client_id": "client_3",
+        "round_number": 1,
+        "model_hash": "f4c19da4c191f08e01617234bd27f3397771adad8ed9523fafa40c6044170588",
+        "accuracy": 0.5584112149532711,
+        "f1_macro": 0.5165269260306624,
+        "roc_auc_ovr": 0.8392573032753138,
+        "timestamp": "2026-08-18T16:52:11",
+        "previous_hash": "a4d3c95f75881da1514cc93cc88045e803965b3fe60fcf815ec09080616a7d0a",
+        "references": [
+            "a4d3c95f75881da1514cc93cc88045e803965b3fe60fcf815ec09080616a7d0a"
+        ],
+        "validated": true,
+        "signature": "cc86de12540908917e8bead76e8cbccf70ec056663616ad438c46020374507f5"
+    },
+    {
+        "transaction_id": "2acde52bdb9059ae2494272448de77a618e7e644b192edbfd0abedb82fd75016",
+        "client_id": "client_4",
+        "round_number": 1,
+        "model_hash": "f4c19da4c191f08e01617234bd27f3397771adad8ed9523fafa40c6044170588",
+        "accuracy": 0.7424012158054711,
+        "f1_macro": 0.5461868566763739,
+        "roc_auc_ovr": 0.8743536282971484,
+        "timestamp": "2026-08-18T17:41:08",
+        "previous_hash": "a4d3c95f75881da1514cc93cc88045e803965b3fe60fcf815ec09080616a7d0a",
+        "references": [
+            "a4d3c95f75881da1514cc93cc88045e803965b3fe60fcf815ec09080616a7d0a"
+        ],
+        "validated": true,
+        "signature": "04fec4d21031927a9ceade86bba6c622c50e079412fc3bdd4406c88c1e74fa7a"
+    },
+    {
+        "transaction_id": "42e573af7513d272d471591190311bcf988196f66344ec70021ed29c6eb47ca6",
+        "client_id": "client_3",
+        "round_number": 2,
+        "model_hash": "f4c19da4c191f08e01617234bd27f3397771adad8ed9523fafa40c6044170588",
+        "accuracy": 0.572429906542056,
+        "f1_macro": 0.4676144031407189,
+        "roc_auc_ovr": 0.8442677253400452,
+        "timestamp": "2026-08-18T18:38:07",
+        "previous_hash": "2acde52bdb9059ae2494272448de77a618e7e644b192edbfd0abedb82fd75016",
+        "references": [
+            "2acde52bdb9059ae2494272448de77a618e7e644b192edbfd0abedb82fd75016"
+        ],
+        "validated": true,
+        "signature": "580fac4b7f44c2b04aac73f1a0f037377ba2c94e123bbf0ba66646259148b28d"
+    },
+    {
+        "transaction_id": "4abb7ba542ac94d27e675b2d8df2b0207f88667789809aae3e23f9cafebf5eee",
+        "client_id": "client_2",
+        "round_number": 2,
+        "model_hash": "f4c19da4c191f08e01617234bd27f3397771adad8ed9523fafa40c6044170588",
+        "accuracy": 0.8488278092158448,
+        "f1_macro": 0.37964674481105726,
+        "roc_auc_ovr": 0.8788030065756984,
+        "timestamp": "2026-08-18T19:16:33",
+        "previous_hash": "2acde52bdb9059ae2494272448de77a618e7e644b192edbfd0abedb82fd75016",
+        "references": [
+            "2acde52bdb9059ae2494272448de77a618e7e644b192edbfd0abedb82fd75016"
+        ],
+        "validated": true,
+        "signature": "eecf166bf7345204fa6a0f42f7e5f660c2cffdb297a8e3ce5159fc8578650929"
+    },
+    {
+        "transaction_id": "99780333d8f4eb04ff2b097ec2577e161eaf6490187faf02cb490702b4a53d8d",
+        "client_id": "client_1",
+        "round_number": 2,
+        "model_hash": "f4c19da4c191f08e01617234bd27f3397771adad8ed9523fafa40c6044170588",
+        "accuracy": 0.5895003162555345,
+        "f1_macro": 0.5473790984238364,
+        "roc_auc_ovr": 0.8455291825021378,
+        "timestamp": "2026-08-18T19:26:11",
+        "previous_hash": "2acde52bdb9059ae2494272448de77a618e7e644b192edbfd0abedb82fd75016",
+        "references": [
+            "2acde52bdb9059ae2494272448de77a618e7e644b192edbfd0abedb82fd75016"
+        ],
+        "validated": true,
+        "signature": "58af0fad9c4791034d976d494cfa46a6f739ccc6a3676518b66c29ce92ccf7d4"
+    },
+    {
+        "transaction_id": "fbfb7f199fc8ef7e0bdaade7ffcb8c7d708e84d1c66052a1c9f8352495cfb755",
+        "client_id": "client_4",
+        "round_number": 2,
+        "model_hash": "f4c19da4c191f08e01617234bd27f3397771adad8ed9523fafa40c6044170588",
+        "accuracy": 0.7606382978723404,
+        "f1_macro": 0.5737982524951425,
+        "roc_auc_ovr": 0.8473041383185187,
+        "timestamp": "2026-08-18T19:20:16",
+        "previous_hash": "2acde52bdb9059ae2494272448de77a618e7e644b192edbfd0abedb82fd75016",
+        "references": [
+            "2acde52bdb9059ae2494272448de77a618e7e644b192edbfd0abedb82fd75016"
+        ],
+        "validated": true,
+        "signature": "d8c4c4cdef3c68936dedbabc930a14bda309db91624c71d853b2132282cc3b7e"
+    },
+    {
+        "transaction_id": "4fd3cc9ab83cdf38b8278df3b0813bf58e4b748d153cbe0bfd704253695bdb16",
+        "client_id": "client_4",
+        "round_number": 3,
+        "model_hash": "f4c19da4c191f08e01617234bd27f3397771adad8ed9523fafa40c6044170588",
+        "accuracy": 0.7629179331306991,
+        "f1_macro": 0.575663414744895,
+        "roc_auc_ovr": 0.9120840576270893,
+        "timestamp": "2026-08-18T20:53:27",
+        "previous_hash": "fbfb7f199fc8ef7e0bdaade7ffcb8c7d708e84d1c66052a1c9f8352495cfb755",
+        "references": [
+            "fbfb7f199fc8ef7e0bdaade7ffcb8c7d708e84d1c66052a1c9f8352495cfb755"
+        ],
+        "validated": true,
+        "signature": "be147d74e19ccfa4c25385a688584f751c4abad0fcadec4c84ad608529925f15"
+    },
+    {
+        "transaction_id": "c10c0a97ab33f4a6f6475f594637882d47ba95b5cd840d1107c2a3f7cfd7d278",
+        "client_id": "client_2",
+        "round_number": 3,
+        "model_hash": "f4c19da4c191f08e01617234bd27f3397771adad8ed9523fafa40c6044170588",
+        "accuracy": 0.8496362166531932,
+        "f1_macro": 0.4327968796559438,
+        "roc_auc_ovr": 0.8856234246973166,
+        "timestamp": "2026-08-18T20:51:41",
+        "previous_hash": "fbfb7f199fc8ef7e0bdaade7ffcb8c7d708e84d1c66052a1c9f8352495cfb755",
+        "references": [
+            "fbfb7f199fc8ef7e0bdaade7ffcb8c7d708e84d1c66052a1c9f8352495cfb755"
+        ],
+        "validated": true,
+        "signature": "e684b70fb19f1ec69e43802388623a18476ff687debdf4706e5a012989506d4d"
+    },
+    {
+        "transaction_id": "d37f829a70257db7f836b3bf829c3cbcc0f6b437e1fb4364f31dff2bbe225461",
+        "client_id": "client_1",
+        "round_number": 3,
+        "model_hash": "f4c19da4c191f08e01617234bd27f3397771adad8ed9523fafa40c6044170588",
+        "accuracy": 0.571157495256167,
+        "f1_macro": 0.5310992584573244,
+        "roc_auc_ovr": 0.850410033596094,
+        "timestamp": "2026-08-18T21:05:08",
+        "previous_hash": "fbfb7f199fc8ef7e0bdaade7ffcb8c7d708e84d1c66052a1c9f8352495cfb755",
+        "references": [
+            "fbfb7f199fc8ef7e0bdaade7ffcb8c7d708e84d1c66052a1c9f8352495cfb755"
+        ],
+        "validated": true,
+        "signature": "194c63444f41cefb98a16aef0eac3daddc32a31734b0b978b77cd6812920ae94"
+    },
+    {
+        "transaction_id": "b1f8a64465eb1735d0355dde51db0aaba87e33da24b3d30a6fc05ea9e6c4908f",
+        "client_id": "client_3",
+        "round_number": 3,
+        "model_hash": "f4c19da4c191f08e01617234bd27f3397771adad8ed9523fafa40c6044170588",
+        "accuracy": 0.5607476635514018,
+        "f1_macro": 0.5337584975791069,
+        "roc_auc_ovr": 0.8375440914183994,
+        "timestamp": "2026-08-18T20:12:59",
+        "previous_hash": "fbfb7f199fc8ef7e0bdaade7ffcb8c7d708e84d1c66052a1c9f8352495cfb755",
+        "references": [
+            "fbfb7f199fc8ef7e0bdaade7ffcb8c7d708e84d1c66052a1c9f8352495cfb755"
+        ],
+        "validated": true,
+        "signature": "ac708203d1deb162b8f29637a6a1d4a415d43382f75910994b84da25b0cb95c9"
+    },
+    {
+        "transaction_id": "d070addd1028875aa0842ca2c6b9beeddb6cf16d59f899de870d0c7088bde151",
+        "client_id": "client_2",
+        "round_number": 4,
+        "model_hash": "f4c19da4c191f08e01617234bd27f3397771adad8ed9523fafa40c6044170588",
+        "accuracy": 0.8593371059013742,
+        "f1_macro": 0.3982078871125327,
+        "roc_auc_ovr": 0.8945642593286953,
+        "timestamp": "2026-08-18T22:31:41",
+        "previous_hash": "b1f8a64465eb1735d0355dde51db0aaba87e33da24b3d30a6fc05ea9e6c4908f",
+        "references": [
+            "b1f8a64465eb1735d0355dde51db0aaba87e33da24b3d30a6fc05ea9e6c4908f"
+        ],
+        "validated": true,
+        "signature": "824099e3fd1568db860681b9af934f67a601baaca33269591581dadd5d5f0773"
+    },
+    {
+        "transaction_id": "72eb6a9f0249be6ff318f14a07f319decfef43152eb2c39ec6499a18c6e3a2a3",
+        "client_id": "client_3",
+        "round_number": 4,
+        "model_hash": "f4c19da4c191f08e01617234bd27f3397771adad8ed9523fafa40c6044170588",
+        "accuracy": 0.5747663551401869,
+        "f1_macro": 0.5524356482278353,
+        "roc_auc_ovr": 0.8554519799787812,
+        "timestamp": "2026-08-18T21:48:08",
+        "previous_hash": "b1f8a64465eb1735d0355dde51db0aaba87e33da24b3d30a6fc05ea9e6c4908f",
+        "references": [
+            "b1f8a64465eb1735d0355dde51db0aaba87e33da24b3d30a6fc05ea9e6c4908f"
+        ],
+        "validated": true,
+        "signature": "3495f539898d41c4200fd5554ecccb2b4083b62d02fa6bc32a501905a518038e"
+    },
+    {
+        "transaction_id": "271a3305c036f30286a86a82214f21cac62d7e92a1fdea45db8fc40b0539c67e",
+        "client_id": "client_1",
+        "round_number": 4,
+        "model_hash": "f4c19da4c191f08e01617234bd27f3397771adad8ed9523fafa40c6044170588",
+        "accuracy": 0.6072106261859582,
+        "f1_macro": 0.5654061794101172,
+        "roc_auc_ovr": 0.8593039661941452,
+        "timestamp": "2026-08-18T22:42:17",
+        "previous_hash": "b1f8a64465eb1735d0355dde51db0aaba87e33da24b3d30a6fc05ea9e6c4908f",
+        "references": [
+            "b1f8a64465eb1735d0355dde51db0aaba87e33da24b3d30a6fc05ea9e6c4908f"
+        ],
+        "validated": true,
+        "signature": "f9f62581d5e163987dc79ec72541f98354ac74dd7ce4ef6c64fc34036b1de0ba"
+    },
+    {
+        "transaction_id": "fb97a06ce24c01a4410ccf3070a21628d67e8c281f571352966da5a9109ba7eb",
+        "client_id": "client_4",
+        "round_number": 4,
+        "model_hash": "f4c19da4c191f08e01617234bd27f3397771adad8ed9523fafa40c6044170588",
+        "accuracy": 0.7629179331306991,
+        "f1_macro": 0.6003104491781696,
+        "roc_auc_ovr": 0.8956526544243315,
+        "timestamp": "2026-08-18T22:33:50",
+        "previous_hash": "b1f8a64465eb1735d0355dde51db0aaba87e33da24b3d30a6fc05ea9e6c4908f",
+        "references": [
+            "b1f8a64465eb1735d0355dde51db0aaba87e33da24b3d30a6fc05ea9e6c4908f"
+        ],
+        "validated": true,
+        "signature": "9151a04c2b309ebfcc4fa99c048c6d41fdcd5df2ee636fe8903b27574901995b"
+    },
+    {
+        "transaction_id": "05b7ca3598d171900e988273a16fae2c5acd414c23a061e671534f02184e4fe8",
+        "client_id": "client_4",
+        "round_number": 5,
+        "model_hash": "f4c19da4c191f08e01617234bd27f3397771adad8ed9523fafa40c6044170588",
+        "accuracy": 0.7644376899696048,
+        "f1_macro": 0.6178953183293897,
+        "roc_auc_ovr": 0.9022579606985233,
+        "timestamp": "2026-08-19T00:12:33",
+        "previous_hash": "fb97a06ce24c01a4410ccf3070a21628d67e8c281f571352966da5a9109ba7eb",
+        "references": [
+            "fb97a06ce24c01a4410ccf3070a21628d67e8c281f571352966da5a9109ba7eb"
+        ],
+        "validated": true,
+        "signature": "5bb4269abad36a90b4e28004c85a72a7ac7c5b1d451b75cdafa7d5448d550c8e"
+    },
+    {
+        "transaction_id": "c424642709b93010a1e4c4d2c9a889bc5b849e5024988cd372e97209485b7b0e",
+        "client_id": "client_1",
+        "round_number": 5,
+        "model_hash": "f4c19da4c191f08e01617234bd27f3397771adad8ed9523fafa40c6044170588",
+        "accuracy": 0.6129032258064516,
+        "f1_macro": 0.5739686161623643,
+        "roc_auc_ovr": 0.8561981393057316,
+        "timestamp": "2026-08-19T00:20:56",
+        "previous_hash": "fb97a06ce24c01a4410ccf3070a21628d67e8c281f571352966da5a9109ba7eb",
+        "references": [
+            "fb97a06ce24c01a4410ccf3070a21628d67e8c281f571352966da5a9109ba7eb"
+        ],
+        "validated": true,
+        "signature": "5c97a3bae0b0e6387a9420cc92417ba71f4b63bfa884fb1170ac247931d0a8c5"
+    },
+    {
+        "transaction_id": "8ddc26d4cb2a9ccf4b558fbbfdd4b87c7fdfa511022809c34d3857a98245e647",
+        "client_id": "client_3",
+        "round_number": 5,
+        "model_hash": "f4c19da4c191f08e01617234bd27f3397771adad8ed9523fafa40c6044170588",
+        "accuracy": 0.6214953271028038,
+        "f1_macro": 0.5928067368237895,
+        "roc_auc_ovr": 0.8738448996858492,
+        "timestamp": "2026-08-18T23:27:40",
+        "previous_hash": "fb97a06ce24c01a4410ccf3070a21628d67e8c281f571352966da5a9109ba7eb",
+        "references": [
+            "fb97a06ce24c01a4410ccf3070a21628d67e8c281f571352966da5a9109ba7eb"
+        ],
+        "validated": true,
+        "signature": "2cfa052b5ed214280356834c261bb5385790e3a1bd8f48097ec27bcf2bcff0a7"
+    },
+    {
+        "transaction_id": "a5a97542b687f58b82b57dce246dd20d28a2eea6fd3d285732892e97cd4be1af",
+        "client_id": "client_2",
+        "round_number": 5,
+        "model_hash": "f4c19da4c191f08e01617234bd27f3397771adad8ed9523fafa40c6044170588",
+        "accuracy": 0.8577202910266775,
+        "f1_macro": 0.450935222317889,
+        "roc_auc_ovr": 0.8900736911445353,
+        "timestamp": "2026-08-19T00:08:52",
+        "previous_hash": "fb97a06ce24c01a4410ccf3070a21628d67e8c281f571352966da5a9109ba7eb",
+        "references": [
+            "fb97a06ce24c01a4410ccf3070a21628d67e8c281f571352966da5a9109ba7eb"
+        ],
+        "validated": true,
+        "signature": "cd7a51e87a1d4a9d756cc63b68cadef1164c0f9b6f80b1b92e5a189c33a12b82"
+    },
+    {
+        "transaction_id": "de4a971141071907b555d063695806fdc946ba41ef31cbecf8cc2b024242fa7d",
+        "client_id": "client_3",
+        "round_number": 6,
+        "model_hash": "f4c19da4c191f08e01617234bd27f3397771adad8ed9523fafa40c6044170588",
+        "accuracy": 0.6121495327102804,
+        "f1_macro": 0.5800493270524614,
+        "roc_auc_ovr": 0.8726930980115926,
+        "timestamp": "2026-08-19T01:06:48",
+        "previous_hash": "a5a97542b687f58b82b57dce246dd20d28a2eea6fd3d285732892e97cd4be1af",
+        "references": [
+            "a5a97542b687f58b82b57dce246dd20d28a2eea6fd3d285732892e97cd4be1af"
+        ],
+        "validated": true,
+        "signature": "41af9b8c543cb7577df4eb975c0595d3edd58ef35dd6d0958e852d3283f8bb13"
+    },
+    {
+        "transaction_id": "0e0d1501c3fbd4835b0158feff4d6a32509de70986bfb2afbe5c104f11a7cd37",
+        "client_id": "client_4",
+        "round_number": 6,
+        "model_hash": "f4c19da4c191f08e01617234bd27f3397771adad8ed9523fafa40c6044170588",
+        "accuracy": 0.7796352583586627,
+        "f1_macro": 0.6402638151560618,
+        "roc_auc_ovr": 0.9012935603563268,
+        "timestamp": "2026-08-19T01:53:44",
+        "previous_hash": "a5a97542b687f58b82b57dce246dd20d28a2eea6fd3d285732892e97cd4be1af",
+        "references": [
+            "a5a97542b687f58b82b57dce246dd20d28a2eea6fd3d285732892e97cd4be1af"
+        ],
+        "validated": true,
+        "signature": "85f99abcc21f6b24170846781e5304ea864f8ef231e54edfb294fc263ae2d226"
+    },
+    {
+        "transaction_id": "ab55e4d434d9de6305731647eeb679df2161ad45fd04dbef2a51e8db12586a68",
+        "client_id": "client_2",
+        "round_number": 6,
+        "model_hash": "f4c19da4c191f08e01617234bd27f3397771adad8ed9523fafa40c6044170588",
+        "accuracy": 0.85125303152789,
+        "f1_macro": 0.43172553462135843,
+        "roc_auc_ovr": 0.8837082332773235,
+        "timestamp": "2026-08-19T01:51:37",
+        "previous_hash": "a5a97542b687f58b82b57dce246dd20d28a2eea6fd3d285732892e97cd4be1af",
+        "references": [
+            "a5a97542b687f58b82b57dce246dd20d28a2eea6fd3d285732892e97cd4be1af"
+        ],
+        "validated": true,
+        "signature": "727a27ec9505f03e940d28215fd3ff10eee2e9b24fff663c2a26cd12f26483cf"
+    },
+    {
+        "transaction_id": "07af65ea2d7b63080b88664f0ce7742d3a99a267dfa632a1d5a7b11e44bcdcfe",
+        "client_id": "client_1",
+        "round_number": 6,
+        "model_hash": "f4c19da4c191f08e01617234bd27f3397771adad8ed9523fafa40c6044170588",
+        "accuracy": 0.6091081593927894,
+        "f1_macro": 0.5584299450676069,
+        "roc_auc_ovr": 0.8631918974645265,
+        "timestamp": "2026-08-19T02:01:13",
+        "previous_hash": "a5a97542b687f58b82b57dce246dd20d28a2eea6fd3d285732892e97cd4be1af",
+        "references": [
+            "a5a97542b687f58b82b57dce246dd20d28a2eea6fd3d285732892e97cd4be1af"
+        ],
+        "validated": true,
+        "signature": "ed6a4cc03663bacbc7a143e018405cce1603be72b13d331277b341c0ff8c5171"
+    },
+    {
+        "transaction_id": "77a60f54b377c60ae0a468f3bf43662edbb50b7ed378777f53fef508bd99579c",
+        "client_id": "client_4",
+        "round_number": 7,
+        "model_hash": "f4c19da4c191f08e01617234bd27f3397771adad8ed9523fafa40c6044170588",
+        "accuracy": 0.7826747720364742,
+        "f1_macro": 0.5896950726601271,
+        "roc_auc_ovr": 0.9054690708626192,
+        "timestamp": "2026-08-19T03:35:31",
+        "previous_hash": "07af65ea2d7b63080b88664f0ce7742d3a99a267dfa632a1d5a7b11e44bcdcfe",
+        "references": [
+            "07af65ea2d7b63080b88664f0ce7742d3a99a267dfa632a1d5a7b11e44bcdcfe"
+        ],
+        "validated": true,
+        "signature": "33ea95aa7722e50ea3410ade7ff5fa28236e0240f1109ace7b91c42127dfc279"
+    },
+    {
+        "transaction_id": "139b9e282606fdd973ea8df26bfcbec525aa7ed6b0bd1d8a97232e780914909d",
+        "client_id": "client_1",
+        "round_number": 7,
+        "model_hash": "f4c19da4c191f08e01617234bd27f3397771adad8ed9523fafa40c6044170588",
+        "accuracy": 0.6122707147375079,
+        "f1_macro": 0.5610871324339739,
+        "roc_auc_ovr": 0.8634279176544698,
+        "timestamp": "2026-08-19T03:42:45",
+        "previous_hash": "07af65ea2d7b63080b88664f0ce7742d3a99a267dfa632a1d5a7b11e44bcdcfe",
+        "references": [
+            "07af65ea2d7b63080b88664f0ce7742d3a99a267dfa632a1d5a7b11e44bcdcfe"
+        ],
+        "validated": true,
+        "signature": "d88c1610204d4fb778e9ebd3ddb013c54a2c1990c8c4c73b87265340418484f6"
+    },
+    {
+        "transaction_id": "0a31c41c2693e9240c7214d00b8490227b0c9a7c2a5b1c08e2065f2f1b827a0c",
+        "client_id": "client_2",
+        "round_number": 7,
+        "model_hash": "f4c19da4c191f08e01617234bd27f3397771adad8ed9523fafa40c6044170588",
+        "accuracy": 0.85125303152789,
+        "f1_macro": 0.376012016205365,
+        "roc_auc_ovr": 0.8919806690609947,
+        "timestamp": "2026-08-19T03:27:33",
+        "previous_hash": "07af65ea2d7b63080b88664f0ce7742d3a99a267dfa632a1d5a7b11e44bcdcfe",
+        "references": [
+            "07af65ea2d7b63080b88664f0ce7742d3a99a267dfa632a1d5a7b11e44bcdcfe"
+        ],
+        "validated": true,
+        "signature": "f69e024a9f69bf726e2719827a4902c9c4170b075ecf0a6f54a8247e6ff163e0"
+    },
+    {
+        "transaction_id": "da578b621c89c2394f2071303a71ef6f45b4d3e0a523bd30cd7f3ea8e6f41044",
+        "client_id": "client_3",
+        "round_number": 7,
+        "model_hash": "f4c19da4c191f08e01617234bd27f3397771adad8ed9523fafa40c6044170588",
+        "accuracy": 0.6144859813084113,
+        "f1_macro": 0.552501647724384,
+        "roc_auc_ovr": 0.8743692682841031,
+        "timestamp": "2026-08-19T02:47:42",
+        "previous_hash": "07af65ea2d7b63080b88664f0ce7742d3a99a267dfa632a1d5a7b11e44bcdcfe",
+        "references": [
+            "07af65ea2d7b63080b88664f0ce7742d3a99a267dfa632a1d5a7b11e44bcdcfe"
+        ],
+        "validated": true,
+        "signature": "6adf1816e7b5ec5e1d5a66d2340a51ab66f9e679d4a0fffeccf03415ce8dab95"
+    },
+    {
+        "transaction_id": "c4de2fa31bec43d93d7c1096ff3bffc1be1d19604995e1558e3c50e7eb9caeaa",
+        "client_id": "client_3",
+        "round_number": 8,
+        "model_hash": "f4c19da4c191f08e01617234bd27f3397771adad8ed9523fafa40c6044170588",
+        "accuracy": 0.616822429906542,
+        "f1_macro": 0.5563606275557296,
+        "roc_auc_ovr": 0.8756760510658669,
+        "timestamp": "2026-08-19T04:28:42",
+        "previous_hash": "da578b621c89c2394f2071303a71ef6f45b4d3e0a523bd30cd7f3ea8e6f41044",
+        "references": [
+            "da578b621c89c2394f2071303a71ef6f45b4d3e0a523bd30cd7f3ea8e6f41044"
+        ],
+        "validated": true,
+        "signature": "c6ca792c53763d89bc405f3857b6579144a5b2e8095022a64e85f3c133575c7c"
+    },
+    {
+        "transaction_id": "1df6cdbb3cff009fa1a10b6741dcdf44b45b1a33668827be60c9498aac8b80a1",
+        "client_id": "client_2",
+        "round_number": 8,
+        "model_hash": "f4c19da4c191f08e01617234bd27f3397771adad8ed9523fafa40c6044170588",
+        "accuracy": 0.8504446240905417,
+        "f1_macro": 0.4258678008655372,
+        "roc_auc_ovr": 0.8910006389413703,
+        "timestamp": "2026-08-19T05:08:51",
+        "previous_hash": "da578b621c89c2394f2071303a71ef6f45b4d3e0a523bd30cd7f3ea8e6f41044",
+        "references": [
+            "da578b621c89c2394f2071303a71ef6f45b4d3e0a523bd30cd7f3ea8e6f41044"
+        ],
+        "validated": true,
+        "signature": "bc546b998fb6ded74d0424973606d68a657e104b968cbe618cfcd9f65328392d"
+    },
+    {
+        "transaction_id": "5c10fcc5a3762715ffe85c32e85ecf39da1e627544fde108b721626d2db804c4",
+        "client_id": "client_4",
+        "round_number": 8,
+        "model_hash": "f4c19da4c191f08e01617234bd27f3397771adad8ed9523fafa40c6044170588",
+        "accuracy": 0.7682370820668692,
+        "f1_macro": 0.6098105795465527,
+        "roc_auc_ovr": 0.8978591660172667,
+        "timestamp": "2026-08-19T05:18:53",
+        "previous_hash": "da578b621c89c2394f2071303a71ef6f45b4d3e0a523bd30cd7f3ea8e6f41044",
+        "references": [
+            "da578b621c89c2394f2071303a71ef6f45b4d3e0a523bd30cd7f3ea8e6f41044"
+        ],
+        "validated": true,
+        "signature": "a0a6f0d617f03f67ac8667d537774e86d1c52be1687ce127979f1338c730d523"
+    },
+    {
+        "transaction_id": "f8eb11633e9a335a27dcd734b0d74b43d66c3c0c524074d066468d06ad6ed528",
+        "client_id": "client_1",
+        "round_number": 8,
+        "model_hash": "f4c19da4c191f08e01617234bd27f3397771adad8ed9523fafa40c6044170588",
+        "accuracy": 0.6046805819101835,
+        "f1_macro": 0.5668235216430911,
+        "roc_auc_ovr": 0.8592236076026495,
+        "timestamp": "2026-08-19T05:25:24",
+        "previous_hash": "da578b621c89c2394f2071303a71ef6f45b4d3e0a523bd30cd7f3ea8e6f41044",
+        "references": [
+            "da578b621c89c2394f2071303a71ef6f45b4d3e0a523bd30cd7f3ea8e6f41044"
+        ],
+        "validated": true,
+        "signature": "5a793424cc6a4eb0e3c18609ed87133c423e7897c07b3cbe06f80f729e81c23c"
+    },
+    {
+        "transaction_id": "674dc4c0a5266181340719fe710426bb243370e702251b0d63e765c0caaa6bbf",
+        "client_id": "client_1",
+        "round_number": 9,
+        "model_hash": "f4c19da4c191f08e01617234bd27f3397771adad8ed9523fafa40c6044170588",
+        "accuracy": 0.6091081593927894,
+        "f1_macro": 0.569628176054688,
+        "roc_auc_ovr": 0.8666700601980045,
+        "timestamp": "2026-08-19T07:09:18",
+        "previous_hash": "f8eb11633e9a335a27dcd734b0d74b43d66c3c0c524074d066468d06ad6ed528",
+        "references": [
+            "f8eb11633e9a335a27dcd734b0d74b43d66c3c0c524074d066468d06ad6ed528"
+        ],
+        "validated": true,
+        "signature": "e0d2c8aa25149169274c64c64e0e7985dc29694911646f23e802e1e809355ac2"
+    },
+    {
+        "transaction_id": "2827ab778e641d418ca3ec22e160c23c000f5eeafc9d5860325af560efc4f59c",
+        "client_id": "client_4",
+        "round_number": 9,
+        "model_hash": "f4c19da4c191f08e01617234bd27f3397771adad8ed9523fafa40c6044170588",
+        "accuracy": 0.7803951367781155,
+        "f1_macro": 0.6120568117821406,
+        "roc_auc_ovr": 0.9063435566598035,
+        "timestamp": "2026-08-19T07:02:59",
+        "previous_hash": "f8eb11633e9a335a27dcd734b0d74b43d66c3c0c524074d066468d06ad6ed528",
+        "references": [
+            "f8eb11633e9a335a27dcd734b0d74b43d66c3c0c524074d066468d06ad6ed528"
+        ],
+        "validated": true,
+        "signature": "c7cdeea4f39ae3e1155c869bb1a99d2955ace7f3bb386610878331afa0295aad"
+    },
+    {
+        "transaction_id": "58d2f400a51953bc5b2ad397dc9cb33782fc2bf192fd7a0221d36ab938d5cd51",
+        "client_id": "client_2",
+        "round_number": 9,
+        "model_hash": "f4c19da4c191f08e01617234bd27f3397771adad8ed9523fafa40c6044170588",
+        "accuracy": 0.8544866612772838,
+        "f1_macro": 0.4617151886880794,
+        "roc_auc_ovr": 0.893516046647988,
+        "timestamp": "2026-08-19T06:50:54",
+        "previous_hash": "f8eb11633e9a335a27dcd734b0d74b43d66c3c0c524074d066468d06ad6ed528",
+        "references": [
+            "f8eb11633e9a335a27dcd734b0d74b43d66c3c0c524074d066468d06ad6ed528"
+        ],
+        "validated": true,
+        "signature": "1132429c162b9878b89548bc670fa2565df756a5c38e03415f309b9b5285cc15"
+    },
+    {
+        "transaction_id": "f7a9193ebcf78a9639c8842ce7c32c8aa1f8bb9faf85f99def23801793155d3d",
+        "client_id": "client_3",
+        "round_number": 9,
+        "model_hash": "f4c19da4c191f08e01617234bd27f3397771adad8ed9523fafa40c6044170588",
+        "accuracy": 0.6121495327102804,
+        "f1_macro": 0.5667542769968399,
+        "roc_auc_ovr": 0.8724611430032017,
+        "timestamp": "2026-08-19T06:12:55",
+        "previous_hash": "f8eb11633e9a335a27dcd734b0d74b43d66c3c0c524074d066468d06ad6ed528",
+        "references": [
+            "f8eb11633e9a335a27dcd734b0d74b43d66c3c0c524074d066468d06ad6ed528"
+        ],
+        "validated": true,
+        "signature": "062cf6bba73dca38b6504f4c8e3c97cc10a044ca36860d9172c39bbb06504dee"
+    },
+    {
+        "transaction_id": "e821b00d8666ca9eabef79a333482c5d44238d37268487c36ac05f7abbbbde14",
+        "client_id": "client_4",
+        "round_number": 10,
+        "model_hash": "f4c19da4c191f08e01617234bd27f3397771adad8ed9523fafa40c6044170588",
+        "accuracy": 0.7834346504559271,
+        "f1_macro": 0.610974190564424,
+        "roc_auc_ovr": 0.9149914828104599,
+        "timestamp": "2026-08-19T08:56:18",
+        "previous_hash": "f7a9193ebcf78a9639c8842ce7c32c8aa1f8bb9faf85f99def23801793155d3d",
+        "references": [
+            "f7a9193ebcf78a9639c8842ce7c32c8aa1f8bb9faf85f99def23801793155d3d"
+        ],
+        "validated": true,
+        "signature": "336a8888d4d16a27020d11e935f96c390d20a7f3eaf465a67fb1d09a7e5c587a"
+    },
+    {
+        "transaction_id": "d78e8e1bb2255e649e40a40a88a9d9f5f69e9180552f27efcf810d3bdf94d4c0",
+        "client_id": "client_3",
+        "round_number": 10,
+        "model_hash": "f4c19da4c191f08e01617234bd27f3397771adad8ed9523fafa40c6044170588",
+        "accuracy": 0.6098130841121495,
+        "f1_macro": 0.5748823879067368,
+        "roc_auc_ovr": 0.8744548497852819,
+        "timestamp": "2026-08-19T07:56:06",
+        "previous_hash": "f7a9193ebcf78a9639c8842ce7c32c8aa1f8bb9faf85f99def23801793155d3d",
+        "references": [
+            "f7a9193ebcf78a9639c8842ce7c32c8aa1f8bb9faf85f99def23801793155d3d"
+        ],
+        "validated": true,
+        "signature": "3bbdd9869f4a35d7fb2b241a105b621d8aa9bd8ca71bc84fa9b9506e5a7e5d8a"
+    },
+    {
+        "transaction_id": "ea8628fcc2c143a7c3f85297f78916a9caf53ede3f6440a4efe0655ce480fa3e",
+        "client_id": "client_2",
+        "round_number": 10,
+        "model_hash": "f4c19da4c191f08e01617234bd27f3397771adad8ed9523fafa40c6044170588",
+        "accuracy": 0.8455941794664511,
+        "f1_macro": 0.49608907010220715,
+        "roc_auc_ovr": 0.8987887170693656,
+        "timestamp": "2026-08-19T08:40:41",
+        "previous_hash": "f7a9193ebcf78a9639c8842ce7c32c8aa1f8bb9faf85f99def23801793155d3d",
+        "references": [
+            "f7a9193ebcf78a9639c8842ce7c32c8aa1f8bb9faf85f99def23801793155d3d"
+        ],
+        "validated": true,
+        "signature": "fc40e1a4c0654b3da8e92fab27ff7b0571a3264ff4faa1cc113acd176f8fedc0"
+    },
+    {
+        "transaction_id": "9994659f2d4f61cda4ad7bedb68c79dff70fc23bc19124f27eebfbbf64f39c9b",
+        "client_id": "client_1",
+        "round_number": 10,
+        "model_hash": "f4c19da4c191f08e01617234bd27f3397771adad8ed9523fafa40c6044170588",
+        "accuracy": 0.6053130929791272,
+        "f1_macro": 0.56225709763582,
+        "roc_auc_ovr": 0.8577909058711489,
+        "timestamp": "2026-08-19T09:03:48",
+        "previous_hash": "f7a9193ebcf78a9639c8842ce7c32c8aa1f8bb9faf85f99def23801793155d3d",
+        "references": [
+            "f7a9193ebcf78a9639c8842ce7c32c8aa1f8bb9faf85f99def23801793155d3d"
+        ],
+        "validated": true,
+        "signature": "0ea4e14c1a7f800d514ea07fd20ed0a56338333db45d72b3107807a031d375b3"
+    },
+    {
+        "transaction_id": "e79e7775f4a0c732d362588db4a3c36775e7cb72cddc43230b16872a63e47610",
+        "client_id": "client_2",
+        "round_number": 11,
+        "model_hash": "f4c19da4c191f08e01617234bd27f3397771adad8ed9523fafa40c6044170588",
+        "accuracy": 0.8504446240905417,
+        "f1_macro": 0.4682134458651263,
+        "roc_auc_ovr": 0.906050349842114,
+        "timestamp": "2026-08-19T11:07:24",
+        "previous_hash": "9994659f2d4f61cda4ad7bedb68c79dff70fc23bc19124f27eebfbbf64f39c9b",
+        "references": [
+            "9994659f2d4f61cda4ad7bedb68c79dff70fc23bc19124f27eebfbbf64f39c9b"
+        ],
+        "validated": true,
+        "signature": "c1a3b23832a4ff69f93df0f11b7e99ebf4ecb908b3bf6e8cf4f7c4bd108c9e10"
+    },
+    {
+        "transaction_id": "118b3828958f0501962d2b739a162d05dc83aac166e50b78e8f27a89e88f2f98",
+        "client_id": "client_4",
+        "round_number": 11,
+        "model_hash": "f4c19da4c191f08e01617234bd27f3397771adad8ed9523fafa40c6044170588",
+        "accuracy": 0.7849544072948328,
+        "f1_macro": 0.6077437468395843,
+        "roc_auc_ovr": 0.9087238285498126,
+        "timestamp": "2026-08-19T11:22:39",
+        "previous_hash": "9994659f2d4f61cda4ad7bedb68c79dff70fc23bc19124f27eebfbbf64f39c9b",
+        "references": [
+            "9994659f2d4f61cda4ad7bedb68c79dff70fc23bc19124f27eebfbbf64f39c9b"
+        ],
+        "validated": true,
+        "signature": "439ba8f6f28d53cb1ed6ce068c95828503e493f8f352c74197c4004de8b66e6f"
+    },
+    {
+        "transaction_id": "46599777f806869834f196521286689ad12643f1a2a22fa05457116ed5da82f5",
+        "client_id": "client_1",
+        "round_number": 11,
+        "model_hash": "f4c19da4c191f08e01617234bd27f3397771adad8ed9523fafa40c6044170588",
+        "accuracy": 0.5983554712207464,
+        "f1_macro": 0.562990204716167,
+        "roc_auc_ovr": 0.864704997934149,
+        "timestamp": "2026-08-19T11:28:20",
+        "previous_hash": "9994659f2d4f61cda4ad7bedb68c79dff70fc23bc19124f27eebfbbf64f39c9b",
+        "references": [
+            "9994659f2d4f61cda4ad7bedb68c79dff70fc23bc19124f27eebfbbf64f39c9b"
+        ],
+        "validated": true,
+        "signature": "dbe6e7a4a2db4a1cd20549f06ff3ce618e44814cb7f221dbf8df69ce7f631571"
+    },
+    {
+        "transaction_id": "ff4a6ac70e09d63a3181fc02f5bad227250ea40efedcce4c44bdbb1dfddf3f60",
+        "client_id": "client_3",
+        "round_number": 11,
+        "model_hash": "f4c19da4c191f08e01617234bd27f3397771adad8ed9523fafa40c6044170588",
+        "accuracy": 0.6542056074766355,
+        "f1_macro": 0.6210634044164839,
+        "roc_auc_ovr": 0.8824097602034515,
+        "timestamp": "2026-08-19T10:26:18",
+        "previous_hash": "9994659f2d4f61cda4ad7bedb68c79dff70fc23bc19124f27eebfbbf64f39c9b",
+        "references": [
+            "9994659f2d4f61cda4ad7bedb68c79dff70fc23bc19124f27eebfbbf64f39c9b"
+        ],
+        "validated": true,
+        "signature": "f1fea0b326aea09af1cf957d3054304440972c5e016de114e525d5f78eebd93d"
+    },
+    {
+        "transaction_id": "047b7c674347730952649de1bf1a4f1db86e8975034d858304eebc0454b98a40",
+        "client_id": "client_4",
+        "round_number": 12,
+        "model_hash": "f4c19da4c191f08e01617234bd27f3397771adad8ed9523fafa40c6044170588",
+        "accuracy": 0.7857142857142857,
+        "f1_macro": 0.6148062534816685,
+        "roc_auc_ovr": 0.9126301959873834,
+        "timestamp": "2026-08-19T13:15:05",
+        "previous_hash": "ff4a6ac70e09d63a3181fc02f5bad227250ea40efedcce4c44bdbb1dfddf3f60",
+        "references": [
+            "ff4a6ac70e09d63a3181fc02f5bad227250ea40efedcce4c44bdbb1dfddf3f60"
+        ],
+        "validated": true,
+        "signature": "a0bc7d0754a6e30319c91cf49de72057b4cfa98980dc3314c6b339d8f63faf5e"
+    },
+    {
+        "transaction_id": "0af051bc6f6915313e493d881cec064762e5f805d05a389be4e27bf952d7a0be",
+        "client_id": "client_3",
+        "round_number": 12,
+        "model_hash": "f4c19da4c191f08e01617234bd27f3397771adad8ed9523fafa40c6044170588",
+        "accuracy": 0.6144859813084113,
+        "f1_macro": 0.5709666548141124,
+        "roc_auc_ovr": 0.8799895687550275,
+        "timestamp": "2026-08-19T12:22:06",
+        "previous_hash": "ff4a6ac70e09d63a3181fc02f5bad227250ea40efedcce4c44bdbb1dfddf3f60",
+        "references": [
+            "ff4a6ac70e09d63a3181fc02f5bad227250ea40efedcce4c44bdbb1dfddf3f60"
+        ],
+        "validated": true,
+        "signature": "9dbc355e46b8583c902725fd4b3445e246cb05da40d2340bbe2bff7b133f99a3"
+    },
+    {
+        "transaction_id": "0f69b8b5e2beacdf80ac1be2c963b339c234e326b801be87f90c6aeafa202809",
+        "client_id": "client_1",
+        "round_number": 12,
+        "model_hash": "f4c19da4c191f08e01617234bd27f3397771adad8ed9523fafa40c6044170588",
+        "accuracy": 0.6268184693232132,
+        "f1_macro": 0.593213197777194,
+        "roc_auc_ovr": 0.8705425858569544,
+        "timestamp": "2026-08-19T13:19:46",
+        "previous_hash": "ff4a6ac70e09d63a3181fc02f5bad227250ea40efedcce4c44bdbb1dfddf3f60",
+        "references": [
+            "ff4a6ac70e09d63a3181fc02f5bad227250ea40efedcce4c44bdbb1dfddf3f60"
+        ],
+        "validated": true,
+        "signature": "243b5849863da4d924960fa52e5fd00d16388bc4d5a79b9b33a044f524e9a8bf"
+    },
+    {
+        "transaction_id": "66ec827815fccedd845bdb45c08151aa7aa303d9e0e89019f1498c7f5ad92dd2",
+        "client_id": "client_2",
+        "round_number": 12,
+        "model_hash": "f4c19da4c191f08e01617234bd27f3397771adad8ed9523fafa40c6044170588",
+        "accuracy": 0.8164915117219078,
+        "f1_macro": 0.504358769283129,
+        "roc_auc_ovr": 0.9005408289746413,
+        "timestamp": "2026-08-19T12:57:14",
+        "previous_hash": "ff4a6ac70e09d63a3181fc02f5bad227250ea40efedcce4c44bdbb1dfddf3f60",
+        "references": [
+            "ff4a6ac70e09d63a3181fc02f5bad227250ea40efedcce4c44bdbb1dfddf3f60"
+        ],
+        "validated": true,
+        "signature": "813c5455b535d1012d160812ee27332d32eff9d68c0755cdab22f123bf22bc32"
+    },
+    {
+        "transaction_id": "5ff36f8b082d881a718dcf1228843a5b9c0f3fe630e4195944a418f80a616266",
+        "client_id": "client_2",
+        "round_number": 12,
+        "model_hash": "f4c19da4c191f08e01617234bd27f3397771adad8ed9523fafa40c6044170588",
+        "accuracy": 0.8585286984640259,
+        "f1_macro": 0.47914573316995623,
+        "roc_auc_ovr": 0.8996347732872623,
+        "timestamp": "2026-08-19T18:05:12",
+        "previous_hash": "66ec827815fccedd845bdb45c08151aa7aa303d9e0e89019f1498c7f5ad92dd2",
+        "references": [
+            "66ec827815fccedd845bdb45c08151aa7aa303d9e0e89019f1498c7f5ad92dd2"
+        ],
+        "validated": true,
+        "signature": "6b66023a9663946b7eae30c1a74b2314a72e906a427541936bd44f746ed3921d"
+    },
+    {
+        "transaction_id": "799a3e54fa62c49b90e3d20d2e8f04b366a28654622acab3c403ade6f8e7c7bf",
+        "client_id": "client_4",
+        "round_number": 12,
+        "model_hash": "f4c19da4c191f08e01617234bd27f3397771adad8ed9523fafa40c6044170588",
+        "accuracy": 0.7887537993920972,
+        "f1_macro": 0.6531463744073616,
+        "roc_auc_ovr": 0.9194185290100872,
+        "timestamp": "2026-08-19T18:05:55",
+        "previous_hash": "66ec827815fccedd845bdb45c08151aa7aa303d9e0e89019f1498c7f5ad92dd2",
+        "references": [
+            "66ec827815fccedd845bdb45c08151aa7aa303d9e0e89019f1498c7f5ad92dd2"
+        ],
+        "validated": true,
+        "signature": "618a15cafabe263d5a751107e1b4d61c6145c07f62e064c46e4ebf64c046c279"
+    },
+    {
+        "transaction_id": "b5cb7f4f8169a8343ceaa3271bcc5825cbb9eb227fc2fc120157aa2a84a1051c",
+        "client_id": "client_3",
+        "round_number": 12,
+        "model_hash": "f4c19da4c191f08e01617234bd27f3397771adad8ed9523fafa40c6044170588",
+        "accuracy": 0.5817757009345794,
+        "f1_macro": 0.5495097844946809,
+        "roc_auc_ovr": 0.8725574584486326,
+        "timestamp": "2026-08-19T17:15:24",
+        "previous_hash": "66ec827815fccedd845bdb45c08151aa7aa303d9e0e89019f1498c7f5ad92dd2",
+        "references": [
+            "66ec827815fccedd845bdb45c08151aa7aa303d9e0e89019f1498c7f5ad92dd2"
+        ],
+        "validated": true,
+        "signature": "0a59c6a26c2d6309c604d9c7b13bd9d528864c779aaac513982a058fb1501a10"
+    },
+    {
+        "transaction_id": "61169f25c8dc36e3c2b150bdc47da02bde3767091be4f32852443d8be9c34106",
+        "client_id": "client_1",
+        "round_number": 12,
+        "model_hash": "f4c19da4c191f08e01617234bd27f3397771adad8ed9523fafa40c6044170588",
+        "accuracy": 0.5920303605313093,
+        "f1_macro": 0.5591603704591108,
+        "roc_auc_ovr": 0.8635831585817139,
+        "timestamp": "2026-08-19T18:12:58",
+        "previous_hash": "66ec827815fccedd845bdb45c08151aa7aa303d9e0e89019f1498c7f5ad92dd2",
+        "references": [
+            "66ec827815fccedd845bdb45c08151aa7aa303d9e0e89019f1498c7f5ad92dd2"
+        ],
+        "validated": true,
+        "signature": "6607d54e4dbb7402f158c9fdf7b4f4d2a68307f7dea1ac844a74b1640bd48923"
+    },
+    {
+        "transaction_id": "435fad5c324b4036a2c68ebed5adf90b831f78c82360e3e923ec92ae62f00727",
+        "client_id": "client_1",
+        "round_number": 13,
+        "model_hash": "f4c19da4c191f08e01617234bd27f3397771adad8ed9523fafa40c6044170588",
+        "accuracy": 0.6211258697027198,
+        "f1_macro": 0.5821889440604894,
+        "roc_auc_ovr": 0.8672081261032549,
+        "timestamp": "2026-08-19T19:54:30",
+        "previous_hash": "61169f25c8dc36e3c2b150bdc47da02bde3767091be4f32852443d8be9c34106",
+        "references": [
+            "61169f25c8dc36e3c2b150bdc47da02bde3767091be4f32852443d8be9c34106"
+        ],
+        "validated": true,
+        "signature": "8e2c3a4ad984a89a416751f33eeea0ee667d6c6063ed8949eeedba2d2baa3ff2"
+    },
+    {
+        "transaction_id": "6f39e9242a22a2daa7511e0d1a5ecbb6289e52038767bec4c67c28b8d8b23b4d",
+        "client_id": "client_4",
+        "round_number": 13,
+        "model_hash": "f4c19da4c191f08e01617234bd27f3397771adad8ed9523fafa40c6044170588",
+        "accuracy": 0.7651975683890577,
+        "f1_macro": 0.5911687828945895,
+        "roc_auc_ovr": 0.8966539886386127,
+        "timestamp": "2026-08-19T19:44:18",
+        "previous_hash": "61169f25c8dc36e3c2b150bdc47da02bde3767091be4f32852443d8be9c34106",
+        "references": [
+            "61169f25c8dc36e3c2b150bdc47da02bde3767091be4f32852443d8be9c34106"
+        ],
+        "validated": true,
+        "signature": "24d2f56d29e6c762833ac3b713f67cde6764abb32a924f46d876ee8e18397d7d"
+    },
+    {
+        "transaction_id": "69c5280ee4c608c41d1ee759955c73af28d4c1385202cc42d01d603750ccf48a",
+        "client_id": "client_2",
+        "round_number": 13,
+        "model_hash": "f4c19da4c191f08e01617234bd27f3397771adad8ed9523fafa40c6044170588",
+        "accuracy": 0.8666127728375101,
+        "f1_macro": 0.4534230940857447,
+        "roc_auc_ovr": 0.8935246383705231,
+        "timestamp": "2026-08-19T19:42:48",
+        "previous_hash": "61169f25c8dc36e3c2b150bdc47da02bde3767091be4f32852443d8be9c34106",
+        "references": [
+            "61169f25c8dc36e3c2b150bdc47da02bde3767091be4f32852443d8be9c34106"
+        ],
+        "validated": true,
+        "signature": "3518ba694560eb3e10e612c8b3df6dea65632c8ca3455f3d05582a83dbe7ad9a"
+    },
+    {
+        "transaction_id": "3860db2b2008fe0cddcdcb5caf518a8990d6eea030726e66291b0833f97bfb48",
+        "client_id": "client_3",
+        "round_number": 13,
+        "model_hash": "f4c19da4c191f08e01617234bd27f3397771adad8ed9523fafa40c6044170588",
+        "accuracy": 0.6074766355140186,
+        "f1_macro": 0.5716117090177478,
+        "roc_auc_ovr": 0.873758501860064,
+        "timestamp": "2026-08-19T18:58:24",
+        "previous_hash": "61169f25c8dc36e3c2b150bdc47da02bde3767091be4f32852443d8be9c34106",
+        "references": [
+            "61169f25c8dc36e3c2b150bdc47da02bde3767091be4f32852443d8be9c34106"
+        ],
+        "validated": true,
+        "signature": "532f35b32b70860bc0883ed9f7f281f7101f7ebff9b48246de2e01824a1773ff"
+    },
+    {
+        "transaction_id": "5bd877302bb22cc364655a74599e8231c57e33a61e5a0ad872d2faa184d60585",
+        "client_id": "client_4",
+        "round_number": 14,
+        "model_hash": "f4c19da4c191f08e01617234bd27f3397771adad8ed9523fafa40c6044170588",
+        "accuracy": 0.7879939209726444,
+        "f1_macro": 0.641977907263589,
+        "roc_auc_ovr": 0.9021922903118614,
+        "timestamp": "2026-08-19T21:28:13",
+        "previous_hash": "3860db2b2008fe0cddcdcb5caf518a8990d6eea030726e66291b0833f97bfb48",
+        "references": [
+            "3860db2b2008fe0cddcdcb5caf518a8990d6eea030726e66291b0833f97bfb48"
+        ],
+        "validated": true,
+        "signature": "2692108e0c945a7b43b82a4432812879c348b51e1e5b58480caafe44d8c967fb"
+    },
+    {
+        "transaction_id": "8fc6d413b8fe43ae67973ed5e266507da176cc9e41450f2e237d770831105e93",
+        "client_id": "client_1",
+        "round_number": 14,
+        "model_hash": "f4c19da4c191f08e01617234bd27f3397771adad8ed9523fafa40c6044170588",
+        "accuracy": 0.6312460468058191,
+        "f1_macro": 0.5978782931025476,
+        "roc_auc_ovr": 0.8761640089479018,
+        "timestamp": "2026-08-19T21:35:28",
+        "previous_hash": "3860db2b2008fe0cddcdcb5caf518a8990d6eea030726e66291b0833f97bfb48",
+        "references": [
+            "3860db2b2008fe0cddcdcb5caf518a8990d6eea030726e66291b0833f97bfb48"
+        ],
+        "validated": true,
+        "signature": "dd79e277f9e88930e5da82fe84808259dcca36bbf3dabbe450469dec41477f8c"
+    },
+    {
+        "transaction_id": "da6076a2eb1605a3378df70bfad18ee1dce8b5f0bbdd6c0cd3378683444fbb4c",
+        "client_id": "client_3",
+        "round_number": 14,
+        "model_hash": "f4c19da4c191f08e01617234bd27f3397771adad8ed9523fafa40c6044170588",
+        "accuracy": 0.6051401869158879,
+        "f1_macro": 0.5739881106244074,
+        "roc_auc_ovr": 0.8793780755138456,
+        "timestamp": "2026-08-19T20:39:40",
+        "previous_hash": "3860db2b2008fe0cddcdcb5caf518a8990d6eea030726e66291b0833f97bfb48",
+        "references": [
+            "3860db2b2008fe0cddcdcb5caf518a8990d6eea030726e66291b0833f97bfb48"
+        ],
+        "validated": true,
+        "signature": "38f0389738b86f03773dd1166c5b47083ad589b7426d01a42810abacef500e63"
+    },
+    {
+        "transaction_id": "f91e80db70a53db021ce5adb645aed2766f3a06d82a416f0e9bfa382c6617399",
+        "client_id": "client_2",
+        "round_number": 14,
+        "model_hash": "f4c19da4c191f08e01617234bd27f3397771adad8ed9523fafa40c6044170588",
+        "accuracy": 0.8480194017784963,
+        "f1_macro": 0.5101528975482482,
+        "roc_auc_ovr": 0.8946941977156797,
+        "timestamp": "2026-08-19T21:28:19",
+        "previous_hash": "3860db2b2008fe0cddcdcb5caf518a8990d6eea030726e66291b0833f97bfb48",
+        "references": [
+            "3860db2b2008fe0cddcdcb5caf518a8990d6eea030726e66291b0833f97bfb48"
+        ],
+        "validated": true,
+        "signature": "0b78d4ac4b05eb809c66f5a203b8c7d49d1fc7a8d7df674540d2203e3f9e38bd"
+    },
+    {
+        "transaction_id": "fa48da6575c7bd6d8cee12d2c9d9243e5c0e0bbcbd46b9fcf477c35490d11672",
+        "client_id": "client_1",
+        "round_number": 15,
+        "model_hash": "f4c19da4c191f08e01617234bd27f3397771adad8ed9523fafa40c6044170588",
+        "accuracy": 0.6306135357368754,
+        "f1_macro": 0.5995014877826794,
+        "roc_auc_ovr": 0.8744428676604177,
+        "timestamp": "2026-08-19T23:16:39",
+        "previous_hash": "f91e80db70a53db021ce5adb645aed2766f3a06d82a416f0e9bfa382c6617399",
+        "references": [
+            "f91e80db70a53db021ce5adb645aed2766f3a06d82a416f0e9bfa382c6617399"
+        ],
+        "validated": true,
+        "signature": "c8bf3587d3f7ea8691acd961580631f0ce800cda3680ed5c85f09554aace3201"
+    },
+    {
+        "transaction_id": "03b71a0dbd24e1f61fcd365f7150beb6ac47ddf1622800c769b091038e1eb830",
+        "client_id": "client_4",
+        "round_number": 15,
+        "model_hash": "f4c19da4c191f08e01617234bd27f3397771adad8ed9523fafa40c6044170588",
+        "accuracy": 0.7849544072948328,
+        "f1_macro": 0.6527510530788874,
+        "roc_auc_ovr": 0.9076528627311837,
+        "timestamp": "2026-08-19T23:09:37",
+        "previous_hash": "f91e80db70a53db021ce5adb645aed2766f3a06d82a416f0e9bfa382c6617399",
+        "references": [
+            "f91e80db70a53db021ce5adb645aed2766f3a06d82a416f0e9bfa382c6617399"
+        ],
+        "validated": true,
+        "signature": "e3441efdc4bbc06ca1e73adba000d4199032dffd7725d5b0fd81723568c66210"
+    },
+    {
+        "transaction_id": "fc6e96412d71704228d6ed81698edc39073912536b249b294354a394cd96211a",
+        "client_id": "client_2",
+        "round_number": 15,
+        "model_hash": "f4c19da4c191f08e01617234bd27f3397771adad8ed9523fafa40c6044170588",
+        "accuracy": 0.8520614389652384,
+        "f1_macro": 0.5438128066634866,
+        "roc_auc_ovr": 0.9064437775835185,
+        "timestamp": "2026-08-19T23:04:51",
+        "previous_hash": "f91e80db70a53db021ce5adb645aed2766f3a06d82a416f0e9bfa382c6617399",
+        "references": [
+            "f91e80db70a53db021ce5adb645aed2766f3a06d82a416f0e9bfa382c6617399"
+        ],
+        "validated": true,
+        "signature": "4eba9ec3e5cd257c3a991a429e501101a724335860eb491aa594a2d07d6bd86c"
+    },
+    {
+        "transaction_id": "771d6d2b5557b5745e75b4a6ea5960e3b4d371eb96e0e721ad0c61c8e158ee20",
+        "client_id": "client_3",
+        "round_number": 15,
+        "model_hash": "f4c19da4c191f08e01617234bd27f3397771adad8ed9523fafa40c6044170588",
+        "accuracy": 0.602803738317757,
+        "f1_macro": 0.5621997498481011,
+        "roc_auc_ovr": 0.872027575721703,
+        "timestamp": "2026-08-19T22:18:31",
+        "previous_hash": "f91e80db70a53db021ce5adb645aed2766f3a06d82a416f0e9bfa382c6617399",
+        "references": [
+            "f91e80db70a53db021ce5adb645aed2766f3a06d82a416f0e9bfa382c6617399"
+        ],
+        "validated": true,
+        "signature": "22acb55ca3744b1ef1215d6fc175f8ef780c98890e07f4f6a4e92a0a94f1d24d"
+    },
+    {
+        "transaction_id": "f83e081a936af45bf36109f39cf238cebf59235bb6366f2d135821652141f7b9",
+        "client_id": "client_1",
+        "round_number": 16,
+        "model_hash": "f4c19da4c191f08e01617234bd27f3397771adad8ed9523fafa40c6044170588",
+        "accuracy": 0.6312460468058191,
+        "f1_macro": 0.5941936561542169,
+        "roc_auc_ovr": 0.8767647718107956,
+        "timestamp": "2026-08-20T00:56:41",
+        "previous_hash": "771d6d2b5557b5745e75b4a6ea5960e3b4d371eb96e0e721ad0c61c8e158ee20",
+        "references": [
+            "771d6d2b5557b5745e75b4a6ea5960e3b4d371eb96e0e721ad0c61c8e158ee20"
+        ],
+        "validated": true,
+        "signature": "c8a23fca11130ab5c10a697c147de68ece43ca1e3e94500f20c76e71ab982b8a"
+    },
+    {
+        "transaction_id": "e0602cc672754c7fa6544b805e903c508f3d0aa65adc6ded77c4e45287f20b03",
+        "client_id": "client_4",
+        "round_number": 16,
+        "model_hash": "f4c19da4c191f08e01617234bd27f3397771adad8ed9523fafa40c6044170588",
+        "accuracy": 0.7781155015197568,
+        "f1_macro": 0.616884261794403,
+        "roc_auc_ovr": 0.90025363510115,
+        "timestamp": "2026-08-20T00:53:04",
+        "previous_hash": "771d6d2b5557b5745e75b4a6ea5960e3b4d371eb96e0e721ad0c61c8e158ee20",
+        "references": [
+            "771d6d2b5557b5745e75b4a6ea5960e3b4d371eb96e0e721ad0c61c8e158ee20"
+        ],
+        "validated": true,
+        "signature": "a263ca1673f9f85219ef076fd21dadcc809aef5f3216a27d5cbfd7c732f113c0"
+    },
+    {
+        "transaction_id": "a1d4de0b68a201d5bc9a10ea742743e6fdeb4698f2b2d83efe135e1bebfe41f6",
+        "client_id": "client_3",
+        "round_number": 16,
+        "model_hash": "f4c19da4c191f08e01617234bd27f3397771adad8ed9523fafa40c6044170588",
+        "accuracy": 0.6261682242990654,
+        "f1_macro": 0.594027632400754,
+        "roc_auc_ovr": 0.8880895132867586,
+        "timestamp": "2026-08-20T00:00:49",
+        "previous_hash": "771d6d2b5557b5745e75b4a6ea5960e3b4d371eb96e0e721ad0c61c8e158ee20",
+        "references": [
+            "771d6d2b5557b5745e75b4a6ea5960e3b4d371eb96e0e721ad0c61c8e158ee20"
+        ],
+        "validated": true,
+        "signature": "53290c760a14cf0f0b0e9887ceab948795a43822424467bc619962eeb835746a"
+    },
+    {
+        "transaction_id": "db1ab216ffb86d08f07934f235f86f8b0bc8af28e13ca36ecf1923547af79b44",
+        "client_id": "client_2",
+        "round_number": 16,
+        "model_hash": "f4c19da4c191f08e01617234bd27f3397771adad8ed9523fafa40c6044170588",
+        "accuracy": 0.856911883589329,
+        "f1_macro": 0.4331008097212229,
+        "roc_auc_ovr": 0.9065879646696452,
+        "timestamp": "2026-08-20T00:48:02",
+        "previous_hash": "771d6d2b5557b5745e75b4a6ea5960e3b4d371eb96e0e721ad0c61c8e158ee20",
+        "references": [
+            "771d6d2b5557b5745e75b4a6ea5960e3b4d371eb96e0e721ad0c61c8e158ee20"
+        ],
+        "validated": true,
+        "signature": "643a66b713caeb76a7da707548a90952c81ee27d3a97e1f298bc913d411d98a9"
+    },
+    {
+        "transaction_id": "6ffc92a4a121e4fc4ed682ac2df7c4fb705207bbda5794266ad516a615e81801",
+        "client_id": "client_1",
+        "round_number": 17,
+        "model_hash": "f4c19da4c191f08e01617234bd27f3397771adad8ed9523fafa40c6044170588",
+        "accuracy": 0.6211258697027198,
+        "f1_macro": 0.5852984522118811,
+        "roc_auc_ovr": 0.8691936590365416,
+        "timestamp": "2026-08-20T02:37:10",
+        "previous_hash": "db1ab216ffb86d08f07934f235f86f8b0bc8af28e13ca36ecf1923547af79b44",
+        "references": [
+            "db1ab216ffb86d08f07934f235f86f8b0bc8af28e13ca36ecf1923547af79b44"
+        ],
+        "validated": true,
+        "signature": "c777d7f7a374ea11fbb0344e7771bbc405c933e70ceec052ffcb9626da322e90"
+    },
+    {
+        "transaction_id": "c328a8a2aef0eb53ff3f36468ea690531cf5a2684d00fac0c8b2769b6b8b657d",
+        "client_id": "client_4",
+        "round_number": 17,
+        "model_hash": "f4c19da4c191f08e01617234bd27f3397771adad8ed9523fafa40c6044170588",
+        "accuracy": 0.7826747720364742,
+        "f1_macro": 0.640589424141152,
+        "roc_auc_ovr": 0.9036673637339975,
+        "timestamp": "2026-08-20T02:34:18",
+        "previous_hash": "db1ab216ffb86d08f07934f235f86f8b0bc8af28e13ca36ecf1923547af79b44",
+        "references": [
+            "db1ab216ffb86d08f07934f235f86f8b0bc8af28e13ca36ecf1923547af79b44"
+        ],
+        "validated": true,
+        "signature": "6bab8151fa566bb25a539cff728a72ac914f3ea197f071784e1faa5af32c9724"
+    },
+    {
+        "transaction_id": "7c525fa609e34e59bdad887b0836d347f2b2e3215d6772217d0b27d28c2556e8",
+        "client_id": "client_2",
+        "round_number": 17,
+        "model_hash": "f4c19da4c191f08e01617234bd27f3397771adad8ed9523fafa40c6044170588",
+        "accuracy": 0.8585286984640259,
+        "f1_macro": 0.5451046383488076,
+        "roc_auc_ovr": 0.9113422491669345,
+        "timestamp": "2026-08-20T02:26:13",
+        "previous_hash": "db1ab216ffb86d08f07934f235f86f8b0bc8af28e13ca36ecf1923547af79b44",
+        "references": [
+            "db1ab216ffb86d08f07934f235f86f8b0bc8af28e13ca36ecf1923547af79b44"
+        ],
+        "validated": true,
+        "signature": "98208ffd8eae8f9ce05145956bfa58a3949129110d6dc16e636952b2812751a2"
+    },
+    {
+        "transaction_id": "fb5c701e5b580afe4fc8e2c111c34baea45d5ea742741d713136013b07efd12b",
+        "client_id": "client_3",
+        "round_number": 17,
+        "model_hash": "f4c19da4c191f08e01617234bd27f3397771adad8ed9523fafa40c6044170588",
+        "accuracy": 0.6074766355140186,
+        "f1_macro": 0.5765771286227872,
+        "roc_auc_ovr": 0.8752780495349892,
+        "timestamp": "2026-08-20T01:41:14",
+        "previous_hash": "db1ab216ffb86d08f07934f235f86f8b0bc8af28e13ca36ecf1923547af79b44",
+        "references": [
+            "db1ab216ffb86d08f07934f235f86f8b0bc8af28e13ca36ecf1923547af79b44"
+        ],
+        "validated": true,
+        "signature": "002f8ff879edd6b3b3baf6272423e50361e6e7dc46f0904a26d5f57fdee31cc2"
+    },
+    {
+        "transaction_id": "9cd81e44f49841da422f3c77415d7060233d7efd2f0add3183eacd6108638751",
+        "client_id": "client_1",
+        "round_number": 18,
+        "model_hash": "f4c19da4c191f08e01617234bd27f3397771adad8ed9523fafa40c6044170588",
+        "accuracy": 0.6217583807716635,
+        "f1_macro": 0.5893849742578365,
+        "roc_auc_ovr": 0.8724325177084011,
+        "timestamp": "2026-08-20T04:19:04",
+        "previous_hash": "fb5c701e5b580afe4fc8e2c111c34baea45d5ea742741d713136013b07efd12b",
+        "references": [
+            "fb5c701e5b580afe4fc8e2c111c34baea45d5ea742741d713136013b07efd12b"
+        ],
+        "validated": true,
+        "signature": "868998bcdd5fe4b193a49e02eb9e7ebc6c3876eca299586c0bdecd7b8cb9577f"
+    },
+    {
+        "transaction_id": "580c329af07598332a1705ba2b7ba252e8de51a19895580aba91aa6b96c54da0",
+        "client_id": "client_2",
+        "round_number": 18,
+        "model_hash": "f4c19da4c191f08e01617234bd27f3397771adad8ed9523fafa40c6044170588",
+        "accuracy": 0.8641875505254648,
+        "f1_macro": 0.5295405256150312,
+        "roc_auc_ovr": 0.9076815352236048,
+        "timestamp": "2026-08-20T04:06:15",
+        "previous_hash": "fb5c701e5b580afe4fc8e2c111c34baea45d5ea742741d713136013b07efd12b",
+        "references": [
+            "fb5c701e5b580afe4fc8e2c111c34baea45d5ea742741d713136013b07efd12b"
+        ],
+        "validated": true,
+        "signature": "5e7eae9f50833bfaed86313dfbbcaa9c6af6093d5a2ea64bd3659381b12ab0da"
+    },
+    {
+        "transaction_id": "a303d8e77398ece7d3ad4f5c66eb4b0c26e97494b48872c849356a98abbfc441",
+        "client_id": "client_4",
+        "round_number": 18,
+        "model_hash": "f4c19da4c191f08e01617234bd27f3397771adad8ed9523fafa40c6044170588",
+        "accuracy": 0.7712765957446809,
+        "f1_macro": 0.6421535578828154,
+        "roc_auc_ovr": 0.8944519383448499,
+        "timestamp": "2026-08-20T04:16:32",
+        "previous_hash": "fb5c701e5b580afe4fc8e2c111c34baea45d5ea742741d713136013b07efd12b",
+        "references": [
+            "fb5c701e5b580afe4fc8e2c111c34baea45d5ea742741d713136013b07efd12b"
+        ],
+        "validated": true,
+        "signature": "368dbbc4bf762bde4af70a798ac45bf3a9e4a996de441e95346cf9bb4bdfaf7c"
+    },
+    {
+        "transaction_id": "5d8aaba5aead6c390e5ba4ce7c6b5ef427562b8455fe4cda7d1100c29b096a2e",
+        "client_id": "client_3",
+        "round_number": 18,
+        "model_hash": "f4c19da4c191f08e01617234bd27f3397771adad8ed9523fafa40c6044170588",
+        "accuracy": 0.5864485981308412,
+        "f1_macro": 0.5266083996426498,
+        "roc_auc_ovr": 0.8766225155879741,
+        "timestamp": "2026-08-20T03:20:57",
+        "previous_hash": "fb5c701e5b580afe4fc8e2c111c34baea45d5ea742741d713136013b07efd12b",
+        "references": [
+            "fb5c701e5b580afe4fc8e2c111c34baea45d5ea742741d713136013b07efd12b"
+        ],
+        "validated": true,
+        "signature": "fe70b76f47bf5a8c7f77eea75471a02d5263767b1a209c39ac2a707d6902ff2d"
+    },
+    {
+        "transaction_id": "95cfe64f9bbb5b6b0ae6488d659e73f4b22ee53e82c8367d07caef390a3d028f",
+        "client_id": "client_4",
+        "round_number": 19,
+        "model_hash": "f4c19da4c191f08e01617234bd27f3397771adad8ed9523fafa40c6044170588",
+        "accuracy": 0.7849544072948328,
+        "f1_macro": 0.6491875484117167,
+        "roc_auc_ovr": 0.9130404846645799,
+        "timestamp": "2026-08-20T07:36:29",
+        "previous_hash": "5d8aaba5aead6c390e5ba4ce7c6b5ef427562b8455fe4cda7d1100c29b096a2e",
+        "references": [
+            "5d8aaba5aead6c390e5ba4ce7c6b5ef427562b8455fe4cda7d1100c29b096a2e"
+        ],
+        "validated": true,
+        "signature": "51cb4ed8fc22a025f92ca14403446706c4591729b3bb6903dc710a2a2a7760f2"
+    },
+    {
+        "transaction_id": "050e3d470ef91ea52f9158a3f13ae7daf270c37db24ca331c295c868cdf46381",
+        "client_id": "client_1",
+        "round_number": 19,
+        "model_hash": "f4c19da4c191f08e01617234bd27f3397771adad8ed9523fafa40c6044170588",
+        "accuracy": 0.6223908918406073,
+        "f1_macro": 0.5844901943914734,
+        "roc_auc_ovr": 0.8750649276151812,
+        "timestamp": "2026-08-20T07:38:25",
+        "previous_hash": "5d8aaba5aead6c390e5ba4ce7c6b5ef427562b8455fe4cda7d1100c29b096a2e",
+        "references": [
+            "5d8aaba5aead6c390e5ba4ce7c6b5ef427562b8455fe4cda7d1100c29b096a2e"
+        ],
+        "validated": true,
+        "signature": "88f1e15a0069a003246936e6347e6fbd9eb83bd2b240940aacbeeb0c513af12e"
+    },
+    {
+        "transaction_id": "7a249b656ef51a3ad8c3098641aaea0d07deba836384c4f6d12830de43146bb9",
+        "client_id": "client_2",
+        "round_number": 19,
+        "model_hash": "f4c19da4c191f08e01617234bd27f3397771adad8ed9523fafa40c6044170588",
+        "accuracy": 0.8520614389652384,
+        "f1_macro": 0.42778174914194206,
+        "roc_auc_ovr": 0.9013671080411612,
+        "timestamp": "2026-08-20T05:51:25",
+        "previous_hash": "5d8aaba5aead6c390e5ba4ce7c6b5ef427562b8455fe4cda7d1100c29b096a2e",
+        "references": [
+            "5d8aaba5aead6c390e5ba4ce7c6b5ef427562b8455fe4cda7d1100c29b096a2e"
+        ],
+        "validated": true,
+        "signature": "ebd8e03f3d7597ce20464aaa43ccac163474c218660876f3f40b15624600c17b"
+    },
+    {
+        "transaction_id": "6f9e1baf929354381a394e66f37b6f99cfd6761cb5c2fdb8fc2d00cf35f5e5cb",
+        "client_id": "client_3",
+        "round_number": 19,
+        "model_hash": "f4c19da4c191f08e01617234bd27f3397771adad8ed9523fafa40c6044170588",
+        "accuracy": 0.6425233644859814,
+        "f1_macro": 0.6076090559729328,
+        "roc_auc_ovr": 0.8804892980070964,
+        "timestamp": "2026-08-20T05:04:29",
+        "previous_hash": "5d8aaba5aead6c390e5ba4ce7c6b5ef427562b8455fe4cda7d1100c29b096a2e",
+        "references": [
+            "5d8aaba5aead6c390e5ba4ce7c6b5ef427562b8455fe4cda7d1100c29b096a2e"
+        ],
+        "validated": true,
+        "signature": "2e585599a1f3c25ec8f7406b762e67f2bb12500ce41d5076024574a1ec1aedc8"
+    },
+    {
+        "transaction_id": "8e36484cc4cfaae6879d52e2d53c77024feda41fb0951c6751fc2112a16dadb2",
+        "client_id": "client_2",
+        "round_number": 20,
+        "model_hash": "f4c19da4c191f08e01617234bd27f3397771adad8ed9523fafa40c6044170588",
+        "accuracy": 0.8577202910266775,
+        "f1_macro": 0.47152912617806886,
+        "roc_auc_ovr": 0.9045567062799863,
+        "timestamp": "2026-08-20T11:27:34",
+        "previous_hash": "6f9e1baf929354381a394e66f37b6f99cfd6761cb5c2fdb8fc2d00cf35f5e5cb",
+        "references": [
+            "6f9e1baf929354381a394e66f37b6f99cfd6761cb5c2fdb8fc2d00cf35f5e5cb"
+        ],
+        "validated": true,
+        "signature": "1ae3d2faba22983ba25761ec3325486de81d90059b39ddd24a99e56d731041bd"
+    },
+    {
+        "transaction_id": "7829dc0333dbd0f9649d941366af590846c53d55b904c0239ee31b62645e5cc0",
+        "client_id": "client_4",
+        "round_number": 20,
+        "model_hash": "f4c19da4c191f08e01617234bd27f3397771adad8ed9523fafa40c6044170588",
+        "accuracy": 0.7727963525835866,
+        "f1_macro": 0.6299604067794926,
+        "roc_auc_ovr": 0.9062382456996193,
+        "timestamp": "2026-08-20T11:43:27",
+        "previous_hash": "6f9e1baf929354381a394e66f37b6f99cfd6761cb5c2fdb8fc2d00cf35f5e5cb",
+        "references": [
+            "6f9e1baf929354381a394e66f37b6f99cfd6761cb5c2fdb8fc2d00cf35f5e5cb"
+        ],
+        "validated": true,
+        "signature": "3488dd6d6e3055cd611f79cec5cd11feb0b831b6c7a4b54364011caa1c12cdd4"
+    },
+    {
+        "transaction_id": "a2c978500b2b20ee84518ad2ac8a654d090406468f9a7ac227dc22aa27fb9038",
+        "client_id": "client_3",
+        "round_number": 20,
+        "model_hash": "f4c19da4c191f08e01617234bd27f3397771adad8ed9523fafa40c6044170588",
+        "accuracy": 0.6004672897196262,
+        "f1_macro": 0.5648709189697699,
+        "roc_auc_ovr": 0.8757465323225754,
+        "timestamp": "2026-08-20T08:49:45",
+        "previous_hash": "6f9e1baf929354381a394e66f37b6f99cfd6761cb5c2fdb8fc2d00cf35f5e5cb",
+        "references": [
+            "6f9e1baf929354381a394e66f37b6f99cfd6761cb5c2fdb8fc2d00cf35f5e5cb"
+        ],
+        "validated": true,
+        "signature": "bf6912ad3db7576749575e86a65061171a8501279f9252fc9e1a40be824779ed"
     }
 ]

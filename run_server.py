@@ -134,15 +134,16 @@ def _log(message):
         f.write(line + "\n")
 
 
-def _evaluate_global_test(weights, model_name="densenet121", use_tta=True) -> dict:
+def _evaluate_global_test(weights, model_name="densenet121", use_tta=True, enable_multimodal=True) -> dict:
     test_gen = prepare_global_test_generator(
         GLOBAL_TEST_CSV,
         IMAGE_ROOT,
         model_name=model_name,
+        enable_multimodal=enable_multimodal,
     )
 
     num_classes = len(test_gen.class_indices)
-    model = build_model(model_name=model_name, num_classes=num_classes, input_shape=(224, 224, 3))
+    model = build_model(model_name=model_name, num_classes=num_classes, input_shape=(224, 224, 3), enable_multimodal=enable_multimodal)
     model.set_weights(weights)
 
     eval_results = model.evaluate(test_gen, verbose=0)
@@ -196,7 +197,7 @@ def _evaluate_global_test(weights, model_name="densenet121", use_tta=True) -> di
 
 class FedProxStrategy(fl.server.strategy.FedAvg):
 
-    def __init__(self, mu=0.01, total_rounds=NUM_ROUNDS, start_round=1, model_name="densenet121", *args, **kwargs):
+    def __init__(self, mu=0.01, total_rounds=NUM_ROUNDS, start_round=1, model_name="densenet121", enable_multimodal=True, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self.fedprox = FedProx(mu=mu)
         self.aggregator = Aggregator()
@@ -207,6 +208,7 @@ class FedProxStrategy(fl.server.strategy.FedAvg):
         self.total_rounds = total_rounds
         self.start_round = start_round
         self.model_name = model_name
+        self.enable_multimodal = enable_multimodal
         self._latest_weights = None
         self.trust_log = []
 
@@ -328,13 +330,15 @@ class FedProxStrategy(fl.server.strategy.FedAvg):
         # ── Save aggregated weights after every round (crash-safe) ───────────
         try:
             import tensorflow as tf
-            model_ckpt = build_model(self.model_name, num_classes=5)
+            model_ckpt = build_model(self.model_name, num_classes=5, enable_multimodal=self.enable_multimodal)
             model_ckpt.set_weights(aggregated_weights)
+            
+            suffix = "" if self.enable_multimodal else "_image_only"
             # Overwrite latest (always accessible)
-            latest_path = os.path.join(CHECKPOINT_DIR, "fl_global_latest.weights.h5")
+            latest_path = os.path.join(CHECKPOINT_DIR, f"fl_global_latest{suffix}.weights.h5")
             model_ckpt.save_weights(latest_path)
             # Per-round backup (for reproducibility)
-            round_path = os.path.join(CHECKPOINT_DIR, f"fl_global_round_{eff_round:02d}.weights.h5")
+            round_path = os.path.join(CHECKPOINT_DIR, f"fl_global_round_{eff_round:02d}{suffix}.weights.h5")
             model_ckpt.save_weights(round_path)
             _log(f"[CHECKPOINT] Global model saved -> {round_path}")
             # ── CRITICAL: free checkpoint model from RAM immediately ──────────
@@ -412,7 +416,7 @@ class FedProxStrategy(fl.server.strategy.FedAvg):
             if eff_round >= self.total_rounds and self._latest_weights is not None:
                 _log("Final global test evaluation starting")
                 try:
-                    eval_res = _evaluate_global_test(self._latest_weights, model_name=self.model_name)
+                    eval_res = _evaluate_global_test(self._latest_weights, model_name=self.model_name, enable_multimodal=self.enable_multimodal)
                     _log(
                         "Final global test | "
                         f"loss={eval_res['loss']:.4f} | acc={eval_res['accuracy']:.4f} | "
@@ -485,6 +489,11 @@ def parse_args():
         default=1,
         help="Starting round number when resuming (e.g. 17)",
     )
+    parser.add_argument(
+        "--image_only",
+        action="store_true",
+        help="Run in Image-Only mode (disables patient metadata)"
+    )
     return parser.parse_args()
 
 
@@ -502,7 +511,7 @@ def start_server(args):
     if args.resume_weights:
         if os.path.exists(args.resume_weights):
             _log(f"Loading initial global weights from -> {args.resume_weights}")
-            model_init = build_model(args.model_name, num_classes=5)
+            model_init = build_model(args.model_name, num_classes=5, enable_multimodal=not args.image_only)
             model_init.load_weights(args.resume_weights)
             init_params = fl.common.ndarrays_to_parameters(model_init.get_weights())
             del model_init
@@ -517,6 +526,7 @@ def start_server(args):
         total_rounds=args.rounds,
         start_round=args.start_round,
         model_name=args.model_name,
+        enable_multimodal=not args.image_only,
         fraction_fit=fraction_fit,
         fraction_evaluate=fraction_fit,
         min_fit_clients=min_fit_clients,
