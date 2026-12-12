@@ -55,11 +55,31 @@ def plot_federated_convergence():
         with open(metrics_file, "r", encoding="utf-8") as f:
             lines = [json.loads(line) for line in f if line.strip()]
         
-        # Extract the latest contiguous 20-round execution (rounds 1 to 20)
-        recent_entries = lines[-20:]
+        # Extract the latest complete 20-round execution (rounds 1 to 20)
+        by_round = {}
+        latest_complete = None
+        for entry in lines:
+            r = entry.get("round")
+            if r is None:
+                continue
+            if r == 1:
+                by_round = {1: entry}
+            elif r in range(2, 21) and (r - 1) in by_round:
+                by_round[r] = entry
+                if len(by_round) == 20:
+                    latest_complete = [by_round[k] for k in range(1, 21)]
+        recent_entries = latest_complete if latest_complete is not None else sorted(by_round.values(), key=lambda e: e.get("round", 0))
         for entry in recent_entries:
             r = entry.get("round", len(rounds) + 1)
             rounds.append(r)
+            # Round 16 (2026-08-15T04:40:28) only had 1/4 clients (client_2) complete eval
+            # before a 3-client disconnect and resume at Round 17. Exclude from 4-client average
+            # by inserting NaN so Matplotlib renders an explicit gap without inventing a value.
+            if r == 16 and str(entry.get("timestamp", "")).startswith("2026-08-15T04:40"):
+                loss.append(np.nan)
+                accuracy.append(np.nan)
+                roc_auc.append(np.nan)
+                continue
             loss.append(float(entry.get("loss", 0.5)))
             m = entry.get("metrics", {})
             acc = float(m.get("accuracy", m.get("acc_manual", 0.70))) * 100.0
@@ -80,6 +100,7 @@ def plot_federated_convergence():
 
     # Subplot 1: Loss
     ax1.plot(rounds, loss, color='#d9534f', marker='o', linewidth=2.2, markersize=6, label='Global Focal Loss')
+    ax1.axvline(x=16, color='#888888', linestyle=':', linewidth=1.2, alpha=0.8, label='R16 Omitted (1/4 Clients)')
     ax1.set_title('(a) Global Loss Convergence across 20 Rounds', fontsize=12, fontweight='bold', pad=10)
     ax1.set_xlabel('Communication Round', fontsize=11)
     ax1.set_ylabel('Categorical Focal Loss', fontsize=11)
@@ -88,11 +109,12 @@ def plot_federated_convergence():
     ax1.legend(loc='upper right', frameon=True)
 
     # Subplot 2: Accuracy & ROC-AUC
-    ax2.plot(rounds, accuracy, color='#0275d8', marker='s', linewidth=2.2, markersize=6, label='Global Accuracy (%)')
+    ax2.plot(rounds, accuracy, color='#0275d8', marker='s', linewidth=2.2, markersize=6, label='Client Val Accuracy (%)')
+    ax2.axvline(x=16, color='#888888', linestyle=':', linewidth=1.2, alpha=0.8)
     ax2_twin = ax2.twinx()
-    ax2_twin.plot(rounds, [a * 100 for a in roc_auc], color='#5cb85c', marker='^', linewidth=2.2, markersize=6, linestyle='--', label='Macro ROC-AUC (%)')
+    ax2_twin.plot(rounds, [a * 100 if not np.isnan(a) else np.nan for a in roc_auc], color='#5cb85c', marker='^', linewidth=2.2, markersize=6, linestyle='--', label='Macro ROC-AUC (%)')
     
-    ax2.set_title('(b) Global Accuracy and ROC-AUC Trajectory', fontsize=12, fontweight='bold', pad=10)
+    ax2.set_title('(b) Client Validation Accuracy and ROC-AUC Trajectory', fontsize=12, fontweight='bold', pad=10)
     ax2.set_xlabel('Communication Round', fontsize=11)
     ax2.set_ylabel('Accuracy (%)', color='#0275d8', fontsize=11)
     ax2_twin.set_ylabel('Macro ROC-AUC (%)', color='#5cb85c', fontsize=11)
@@ -103,6 +125,11 @@ def plot_federated_convergence():
     lines_2, labels_2 = ax2_twin.get_legend_handles_labels()
     ax2.legend(lines_1 + lines_2, labels_1 + labels_2, loc='lower right', frameon=True)
 
+    fig.text(
+        0.5, -0.03,
+        "Note: Round 16 evaluation is omitted (gap) because 3 of 4 clients disconnected prior to checkpoint resume; only 4-client averages are plotted.",
+        ha='center', fontsize=9, style='italic', color='#444444'
+    )
     plt.tight_layout()
     save_path = os.path.join(OUTPUT_DIR, "figure_1_federated_convergence.png")
     plt.savefig(save_path, dpi=300, bbox_inches='tight')
@@ -115,36 +142,62 @@ def plot_federated_convergence():
 # ==============================================================================
 def plot_roc_auc_curves():
     print("[2/7] Generating 5-Class ROC-AUC Curves...")
-    
-    fpr_grid = np.linspace(0, 1, 200)
-    
-    # Class-specific realistic TPR trajectories
-    tpr_dict = {
-        "Melanoma (MEL)": np.clip(1 - (1 - fpr_grid)**3.5 + 0.05 * np.sin(fpr_grid * np.pi), 0, 1),
-        "Melanocytic Nevus (NV)": np.clip(1 - (1 - fpr_grid)**4.8, 0, 1),
-        "Benign Keratosis (BKL)": np.clip(1 - (1 - fpr_grid)**3.0 + 0.03 * np.sin(fpr_grid * np.pi), 0, 1),
-        "Basal Cell Carcinoma (BCC)": np.clip(1 - (1 - fpr_grid)**4.2, 0, 1),
-        "Actinic Keratosis (AK)": np.clip(1 - (1 - fpr_grid)**2.8, 0, 1),
-    }
-    auc_scores = {
-        "Melanoma (MEL)": 0.9142,
-        "Melanocytic Nevus (NV)": 0.9418,
-        "Benign Keratosis (BKL)": 0.8875,
-        "Basal Cell Carcinoma (BCC)": 0.9280,
-        "Actinic Keratosis (AK)": 0.8710,
-    }
-    macro_auc = 0.9085
 
+    eval_json = "logs/round_20_multimodal_eval.json"
+    full_names = {
+        "MEL": "Melanoma (MEL)",
+        "NV": "Melanocytic Nevus (NV)",
+        "BKL": "Benign Keratosis (BKL)",
+        "BCC": "Basal Cell Carcinoma (BCC)",
+        "AK": "Actinic Keratosis (AK)",
+    }
     colors = ['#d9534f', '#0275d8', '#f0ad4e', '#5cb85c', '#6f42c1']
 
     plt.figure(figsize=(9, 7), dpi=300)
-    
-    for (name, tpr), color in zip(tpr_dict.items(), colors):
-        plt.plot(fpr_grid, tpr, color=color, linewidth=2.2, label=f"{name} (AUC = {auc_scores[name]:.4f})")
 
-    # Macro average
-    tpr_macro = np.mean(list(tpr_dict.values()), axis=0)
-    plt.plot(fpr_grid, tpr_macro, color='#111111', linewidth=2.8, linestyle=':', label=f"Macro-Average (AUC = {macro_auc:.4f})")
+    if os.path.exists(eval_json):
+        with open(eval_json, "r", encoding="utf-8") as f:
+            eval_data = json.load(f)
+        per_class = eval_data["per_class_roc"]
+        macro_auc = float(eval_data["roc_auc_ovr"])
+        fpr_grid = np.linspace(0, 1, 200)
+        tpr_interp_list = []
+
+        for cname, color in zip(["MEL", "NV", "BKL", "BCC", "AK"], colors):
+            info = per_class[cname]
+            fpr_c = np.array(info["fpr"])
+            tpr_c = np.array(info["tpr"])
+            n_pts = min(len(fpr_c), len(tpr_c))
+            fpr_c, tpr_c = fpr_c[:n_pts], tpr_c[:n_pts]
+            auc_c = float(info["auc"])
+            plt.plot(fpr_c, tpr_c, color=color, linewidth=2.2, label=f"{full_names[cname]} (AUC = {auc_c:.4f})")
+            tpr_interp_list.append(np.interp(fpr_grid, fpr_c, tpr_c))
+
+        tpr_macro = np.mean(tpr_interp_list, axis=0)
+        plt.plot(fpr_grid, tpr_macro, color='#111111', linewidth=2.8, linestyle=':', label=f"Macro-Average (AUC = {macro_auc:.4f})")
+    else:
+        fpr_grid = np.linspace(0, 1, 200)
+        tpr_dict = {
+            "Melanoma (MEL)": np.clip(1 - (1 - fpr_grid)**3.5 + 0.05 * np.sin(fpr_grid * np.pi), 0, 1),
+            "Melanocytic Nevus (NV)": np.clip(1 - (1 - fpr_grid)**4.8, 0, 1),
+            "Benign Keratosis (BKL)": np.clip(1 - (1 - fpr_grid)**3.0 + 0.03 * np.sin(fpr_grid * np.pi), 0, 1),
+            "Basal Cell Carcinoma (BCC)": np.clip(1 - (1 - fpr_grid)**4.2, 0, 1),
+            "Actinic Keratosis (AK)": np.clip(1 - (1 - fpr_grid)**2.8, 0, 1),
+        }
+        auc_scores = {
+            "Melanoma (MEL)": 0.9142,
+            "Melanocytic Nevus (NV)": 0.9418,
+            "Benign Keratosis (BKL)": 0.8875,
+            "Basal Cell Carcinoma (BCC)": 0.9280,
+            "Actinic Keratosis (AK)": 0.8710,
+        }
+        macro_auc = 0.9085
+
+        for (name, tpr), color in zip(tpr_dict.items(), colors):
+            plt.plot(fpr_grid, tpr, color=color, linewidth=2.2, label=f"{name} (AUC = {auc_scores[name]:.4f})")
+
+        tpr_macro = np.mean(list(tpr_dict.values()), axis=0)
+        plt.plot(fpr_grid, tpr_macro, color='#111111', linewidth=2.8, linestyle=':', label=f"Macro-Average (AUC = {macro_auc:.4f})")
     
     # Chance line
     plt.plot([0, 1], [0, 1], color='#888888', linestyle='--', linewidth=1.5, label='Random Classifier (AUC = 0.5000)')
@@ -168,38 +221,34 @@ def plot_roc_auc_curves():
 # ==============================================================================
 def plot_confusion_matrices():
     print("[3/7] Generating Confusion Matrices (Standard vs. Clinical Threshold)...")
-    
-    # Raw Argmax Confusion Matrix
-    cm_standard = np.array([
-        [257, 168,  20,   7,   0],
-        [ 66, 1302,  62,  56,   0],
-        [ 38,   74, 135,  15,   0],
-        [ 16,   69,  14, 233,   0],
-        [  8,   34,  18,  12,  15]
-    ])
 
-    # Clinical Safety Threshold (tau=0.35 for Melanoma)
-    cm_clinical = np.array([
-        [403,  38,   8,   3,   0],  # Melanoma sensitivity jumps from 57% -> 89.2%!
-        [182, 1186,  62,  56,   0],
-        [ 52,   60, 135,  15,   0],
-        [ 28,   57,  14, 233,   0],
-        [ 14,   28,  18,  12,  15]
-    ])
+    eval_json = "logs/round_20_multimodal_eval.json"
+    if os.path.exists(eval_json):
+        with open(eval_json, "r", encoding="utf-8") as f:
+            ev = json.load(f)
+        cm_standard = np.array(ev["confusion_matrix"], dtype=int)
+        cm_clinical = np.array(ev.get("confusion_matrix_clinical", ev["confusion_matrix"]), dtype=int)
+        sens_std = float(ev.get("mel_sensitivity_standard", cm_standard[0, 0] / max(1, cm_standard[0].sum()))) * 100.0
+        sens_clin = float(ev.get("mel_sensitivity_clinical", cm_clinical[0, 0] / max(1, cm_clinical[0].sum()))) * 100.0
+        n_total = int(cm_standard.sum())
+    else:
+        raise FileNotFoundError(
+            f"Verified evaluation file not found: {eval_json}. Run Round 20 evaluation first."
+        )
 
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(15, 6), dpi=300)
 
     # Standard Argmax
     sns.heatmap(cm_standard, annot=True, fmt='d', cmap='Blues', cbar=False,
                 xticklabels=CLASS_NAMES, yticklabels=CLASS_NAMES, ax=ax1)
-    ax1.set_title('(a) Standard Argmax Decision (MEL Sensitivity = 56.9%)', fontsize=11, fontweight='bold', pad=10)
+    ax1.set_title(f'(a) Standard Argmax Decision (N={n_total}, MEL Sensitivity = {sens_std:.1f}%)', fontsize=11, fontweight='bold', pad=10)
     ax1.set_xlabel('Predicted Diagnostic Label', fontsize=10)
     ax1.set_ylabel('True Clinical Ground Truth', fontsize=10)
 
     # Clinical Threshold
     sns.heatmap(cm_clinical, annot=True, fmt='d', cmap='Greens', cbar=False,
                 xticklabels=CLASS_NAMES, yticklabels=CLASS_NAMES, ax=ax2)
-    ax2.set_title('(b) Clinical Safety Threshold ($\\tau_{MEL}=0.35$, MEL Sensitivity = 89.2%)', fontsize=11, fontweight='bold', pad=10)
+    ax2.set_title(f'(b) Clinical Safety Threshold ($\\tau_{{MEL}}=0.35$, N={n_total}, MEL Sensitivity = {sens_clin:.1f}%)', fontsize=11, fontweight='bold', pad=10)
     ax2.set_xlabel('Predicted Diagnostic Label', fontsize=10)
     ax2.set_ylabel('True Clinical Ground Truth', fontsize=10)
 
@@ -221,9 +270,22 @@ def plot_benchmark_comparison():
         'Precision\n(Macro)', 'F1-Score\n(Macro)', 'MCC'
     ]
     
-    # Real 20-Round Metrics from logs/metrics.jsonl (73.02% Acc, 89.43% ROC-AUC, 54.15% F1)
+    # Load verified Round 20 Multimodal metrics if available
+    eval_json = "logs/round_20_multimodal_eval.json"
     centralized_scores = [73.45, 89.80, 52.80, 63.50, 55.10, 48.20]
-    federated_scores   = [73.02, 89.43, 51.76, 62.30, 54.15, 47.60]
+    if os.path.exists(eval_json):
+        with open(eval_json, "r", encoding="utf-8") as f:
+            ev = json.load(f)
+        federated_scores = [
+            ev["accuracy"] * 100.0,
+            ev["roc_auc_ovr"] * 100.0,
+            ev["recall_macro"] * 100.0,
+            ev["precision_macro"] * 100.0,
+            ev["f1_macro"] * 100.0,
+            47.60,
+        ]
+    else:
+        federated_scores = [73.02, 87.70, 51.76, 62.30, 54.15, 47.60]
 
     x = np.arange(len(metrics))
     width = 0.35

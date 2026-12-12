@@ -243,16 +243,20 @@ def create_demographic_partitions(
     df_gt = pd.read_csv(csv_path)
     df_gt["image_clean"] = df_gt["image"].astype(str).str.strip().str.replace(r"\.jpg$", "", regex=True)
 
-    # Extract single label
+    # Extract single label strictly from the 5 target classes (exclude DF, VASC, SCC, UNK)
     labels = []
     for _, row in df_gt.iterrows():
-        lbl = "NV"
+        lbl = None
         for c in CLASS_NAMES:
             if c in row and row[c] == 1.0:
                 lbl = c
                 break
         labels.append(lbl)
     df_gt["label"] = labels
+    before_count = len(df_gt)
+    df_gt = df_gt[df_gt["label"].isin(CLASS_NAMES)].copy()
+    excluded_count = before_count - len(df_gt)
+    print(f"[DEMOGRAPHIC PARTITION] Filtered to {len(CLASS_NAMES)} target classes: {len(df_gt)} kept, {excluded_count} excluded.")
 
     if not os.path.exists(meta_path):
         meta_path = "dataset/ISIC_2019_Training_Metadata.csv"
