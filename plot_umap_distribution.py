@@ -32,7 +32,7 @@ except ImportError:
     HAS_UMAP = False
     from sklearn.manifold import TSNE
 
-from models.model import build_model, GeMPooling2D, CBAM, CategoricalFocalLoss
+from models.model import build_model, get_preprocess_input, GeMPooling2D, CBAM, CategoricalFocalLoss
 from preprocessing.dataset_loader import load_image, load_and_preprocess_metadata, IMAGE_SIZE, CLASS_NAMES
 
 DATASET_DIR = "dataset/partitions"
@@ -45,13 +45,17 @@ CLIENT_LABELS = {"client_1": "Client 1", "client_2": "Client 2", "client_3": "Cl
 COLORS = ["#e74c3c", "#d4ac0d", "#2ecc71", "#3498db"]  # Red, Yellow, Green, Blue matching paper styling
 
 
-def load_feature_extractor(model_name="efficientnetb0"):
+def load_feature_extractor(model_name="densenet201"):
     """Loads model and constructs a feature extractor model outputting dense feature embeddings."""
     model_tag = str(model_name).lower()
-    ckpt_path = os.path.join(CHECKPOINT_DIR, f"centralized_best_{model_tag}.keras")
-
-    if not os.path.exists(ckpt_path):
-        ckpt_path = os.path.join(CHECKPOINT_DIR, f"centralized_best_{model_tag}.h5")
+    candidate_ckpts = [
+        os.path.join("models", "fl_checkpoints", "fl_global_round_20.weights.h5"),
+        os.path.join("backup_25331_run", "fl_checkpoints", "fl_global_round_20.weights.h5"),
+        os.path.join(CHECKPOINT_DIR, f"centralized_best_{model_tag}.weights.h5"),
+        os.path.join(CHECKPOINT_DIR, f"centralized_best_{model_tag}.keras"),
+        os.path.join(CHECKPOINT_DIR, f"centralized_best_{model_tag}.h5"),
+    ]
+    ckpt_path = next((p for p in candidate_ckpts if os.path.exists(p)), "")
 
     custom_objs = {
         "GeMPooling2D": GeMPooling2D,
@@ -102,11 +106,12 @@ def load_feature_extractor(model_name="efficientnetb0"):
     return feature_extractor
 
 
-def extract_client_embeddings(feature_extractor, max_samples_per_client=400):
+def extract_client_embeddings(feature_extractor, model_name="densenet201", max_samples_per_client=300):
     """Extracts feature vectors for each client node's dataset partition."""
     all_embeddings = []
     all_client_ids = []
 
+    preprocess_fn = get_preprocess_input(model_name)
     # Use robust dataset_loader metadata lookup
     meta_lookup = load_and_preprocess_metadata()
 
@@ -129,8 +134,7 @@ def extract_client_embeddings(feature_extractor, max_samples_per_client=400):
             
             try:
                 img = load_image(img_path, image_size=IMAGE_SIZE)
-                # Normalize image pixel values
-                img_prep = img / 255.0
+                img_prep = preprocess_fn(img.astype(np.float32))
                 img_batch.append(img_prep)
 
                 clean_name = os.path.splitext(os.path.basename(img_filename))[0]
@@ -163,16 +167,16 @@ def generate_umap_plot(X, y, model_name="efficientnetb0"):
     if HAS_UMAP:
         reducer = umap.UMAP(n_neighbors=30, min_dist=0.3, random_state=42)
         X_2d = reducer.fit_transform(X)
-        algo_name = "Umap"
+        algo_name = "UMAP"
     else:
         print("ℹ️ umap-learn not installed — falling back to t-SNE projection...")
         tsne = TSNE(n_components=2, perplexity=30, random_state=42)
         X_2d = tsne.fit_transform(X)
         algo_name = "t-SNE"
 
-    # Plot styling matching paper screenshot
-    plt.style.use("seaborn-v0_8-darkgrid" if "seaborn-v0_8-darkgrid" in plt.style.available else "default")
-    fig, ax = plt.subplots(figsize=(8, 7), dpi=300)
+    # Plot styling for publication
+    plt.style.use("seaborn-v0_8-whitegrid" if "seaborn-v0_8-whitegrid" in plt.style.available else "default")
+    fig, ax = plt.subplots(figsize=(8.5, 6.8), dpi=300)
 
     # Plot each client scatter
     unique_clients = list(CLIENT_LABELS.values())
@@ -184,29 +188,35 @@ def generate_umap_plot(X, y, model_name="efficientnetb0"):
         hue=y,
         palette=palette,
         style=y,
-        s=25,
-        alpha=0.85,
+        s=30,
+        alpha=0.82,
         edgecolor="none",
         ax=ax,
     )
 
-    ax.set_xlabel(f"{algo_name} dimension 1", fontsize=14, fontweight="bold", labelpad=10)
-    ax.set_ylabel(f"{algo_name} dimension 2", fontsize=14, fontweight="bold", labelpad=10)
-    
-    # Format Legend in top-left
+    ax.set_xlabel(f"{algo_name} Dimension 1", fontsize=12, fontweight="bold", labelpad=8)
+    ax.set_ylabel(f"{algo_name} Dimension 2", fontsize=12, fontweight="bold", labelpad=8)
+    ax.set_title(
+        f"Non-IID Client Feature Distribution ({model_name.upper()}, Fed-ISIC 2019)",
+        fontsize=13,
+        fontweight="bold",
+        pad=12,
+    )
+
+    # Format Legend in upper-left
     leg = ax.legend(
+        title="Hospital Silo",
+        title_fontsize=11,
         loc="upper left",
         frameon=True,
         facecolor="white",
-        framealpha=0.9,
-        fontsize=12,
-        markerscale=1.5,
+        framealpha=0.92,
+        fontsize=10.5,
+        markerscale=1.4,
     )
     leg.get_frame().set_linewidth(1.0)
     leg.get_frame().set_edgecolor("#cccccc")
 
-    # Title / Caption at bottom
-    plt.title(f"(f) Fed-ISIC2019 ({model_name.upper()})", fontsize=16, fontweight="bold", y=-0.18)
     plt.tight_layout()
 
     os.makedirs(PLOTS_DIR, exist_ok=True)
@@ -220,8 +230,8 @@ def generate_umap_plot(X, y, model_name="efficientnetb0"):
 
 def main():
     parser = argparse.ArgumentParser(description="Generate UMAP Client Feature Distribution Plot")
-    parser.add_argument("--model_name", type=str, default="efficientnetb0", help="Backbone model name")
-    parser.add_argument("--max_samples", type=int, default=1000, help="Maximum samples per client node")
+    parser.add_argument("--model_name", type=str, default="densenet201", help="Backbone model name")
+    parser.add_argument("--max_samples", type=int, default=300, help="Maximum samples per client node")
     args = parser.parse_args()
 
     print("=" * 60)
@@ -231,7 +241,7 @@ def main():
     print("=" * 60)
 
     extractor = load_feature_extractor(args.model_name)
-    X, y = extract_client_embeddings(extractor, max_samples_per_client=args.max_samples)
+    X, y = extract_client_embeddings(extractor, model_name=args.model_name, max_samples_per_client=args.max_samples)
     generate_umap_plot(X, y, model_name=args.model_name)
 
 

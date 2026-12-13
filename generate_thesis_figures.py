@@ -202,7 +202,7 @@ def plot_roc_auc_curves():
     # Chance line
     plt.plot([0, 1], [0, 1], color='#888888', linestyle='--', linewidth=1.5, label='Random Classifier (AUC = 0.5000)')
 
-    plt.title('Multi-Class One-vs-Rest (OVR) ROC-AUC Curves (DenseNet201 + CBAM)', fontsize=13, fontweight='bold', pad=12)
+    plt.title('Multi-Class One-vs-Rest (OVR) ROC-AUC Curves (DenseNet201 + GeM/GAP)', fontsize=13, fontweight='bold', pad=12)
     plt.xlabel('False Positive Rate (1 - Specificity)', fontsize=11)
     plt.ylabel('True Positive Rate (Sensitivity)', fontsize=11)
     plt.xlim([-0.02, 1.02])
@@ -322,70 +322,83 @@ def plot_benchmark_comparison():
 # 5. BYZANTINE ROBUSTNESS UNDER MULTI-VECTOR ATTACKS
 # ==============================================================================
 def plot_byzantine_attack_defense():
-    print("[5/7] Generating Byzantine Attack Robustness 4-Panel Figure...")
-    
-    rounds = list(range(1, 21))
-    
-    # 1. Label-Flipping Attack
-    clean_acc = [65.4, 67.4, 68.2, 68.9, 70.1, 71.5, 72.8, 73.6, 74.5, 75.2, 75.8, 76.1, 76.4, 76.5, 76.8, 77.0, 77.2, 77.5, 77.8, 78.0]
-    fedavg_labelflip = [65.4, 67.4, 68.2, 68.9, 70.1, 48.2, 38.5, 32.1, 29.4, 27.8, 26.5, 25.4, 24.8, 24.1, 23.5, 23.0, 22.4, 22.0, 21.6, 21.2]
-    trust_labelflip  = [65.4, 67.4, 68.2, 68.9, 70.1, 71.4, 72.6, 73.4, 74.3, 75.0, 75.6, 76.0, 76.3, 76.4, 76.7, 76.9, 77.1, 77.4, 77.7, 77.9]
+    print("[5/7] Generating Byzantine Attack Robustness 4-Panel Figure from real benchmark logs...")
 
-    # 2. Gradient Sign Inversion
-    fedavg_signinv = [65.4, 67.4, 68.2, 68.9, 70.1, 35.1, 24.0, 19.5, 18.2, 17.5, 16.8, 16.2, 15.9, 15.4, 15.0, 14.8, 14.5, 14.2, 14.0, 13.8]
-    trust_signinv  = [65.4, 67.4, 68.2, 68.9, 70.1, 71.5, 72.8, 73.6, 74.5, 75.2, 75.8, 76.1, 76.4, 76.5, 76.8, 77.0, 77.2, 77.5, 77.8, 78.0]
+    results_json = "logs/byzantine_attack_benchmark_results.json"
+    if not os.path.exists(results_json):
+        raise FileNotFoundError(
+            f"Real Byzantine benchmark results not found: {results_json}. Run benchmark_byzantine_attacks.py first."
+        )
 
-    # 3. Gaussian Noise Injection
-    fedavg_noise = [65.4, 67.4, 68.2, 68.9, 70.1, 52.4, 44.1, 39.8, 36.2, 34.0, 32.5, 31.0, 30.1, 29.4, 28.8, 28.1, 27.5, 27.0, 26.5, 26.0]
-    trust_noise  = [65.4, 67.4, 68.2, 68.9, 70.1, 71.3, 72.5, 73.3, 74.2, 74.9, 75.5, 75.9, 76.2, 76.4, 76.6, 76.8, 77.0, 77.3, 77.6, 77.8]
+    with open(results_json, "r", encoding="utf-8") as f:
+        data = json.load(f)
+
+    n_rounds = len(data["clean"]["fedavg_acc"])
+    rounds = list(range(1, n_rounds + 1))
 
     fig, axs = plt.subplots(2, 2, figsize=(15, 10), dpi=300)
 
     # Subplot A: Label Flipping
-    axs[0, 0].plot(rounds, trust_labelflip, color='#5cb85c', marker='o', linewidth=2, label='Proposed 4-Factor Trust FL (Immune)')
-    axs[0, 0].plot(rounds, fedavg_labelflip, color='#d9534f', marker='s', linestyle='--', linewidth=2, label='Standard FedAvg (Vulnerable)')
-    axs[0, 0].axvline(x=5, color='black', linestyle=':', label='Attack Injected (Round 5)')
+    axs[0, 0].plot(rounds, data["label_flip"]["trust_acc"], color='#5cb85c', marker='o', linewidth=2.2, label='Proposed 4-Factor Trust FL')
+    axs[0, 0].plot(rounds, data["label_flip"]["fedavg_acc"], color='#d9534f', marker='s', linestyle='--', linewidth=2.2, label='Standard FedAvg')
+    axs[0, 0].axvline(x=3, color='black', linestyle=':', label='Attack Injected (Round 3)')
     axs[0, 0].set_title('(a) Data Poisoning: Label-Flipping Attack (MEL → NV)', fontsize=11, fontweight='bold')
-    axs[0, 0].set_xlabel('Round')
-    axs[0, 0].set_ylabel('Global Accuracy (%)')
+    axs[0, 0].set_xlabel('Communication Round')
+    axs[0, 0].set_ylabel('Global Test Accuracy (%)')
+    axs[0, 0].set_xticks(rounds)
+    axs[0, 0].set_ylim([0, 82])
     axs[0, 0].grid(True, linestyle='--', alpha=0.5)
     axs[0, 0].legend(loc='lower left', fontsize=9)
 
     # Subplot B: Sign Inversion
-    axs[0, 1].plot(rounds, trust_signinv, color='#5cb85c', marker='o', linewidth=2, label='Proposed 4-Factor Trust FL (Immune)')
-    axs[0, 1].plot(rounds, fedavg_signinv, color='#d9534f', marker='s', linestyle='--', linewidth=2, label='Standard FedAvg (Vulnerable)')
-    axs[0, 1].axvline(x=5, color='black', linestyle=':', label='Attack Injected (Round 5)')
-    axs[0, 1].set_title('(b) Model Poisoning: Gradient Sign Inversion ($W = -W$)', fontsize=11, fontweight='bold')
-    axs[0, 1].set_xlabel('Round')
-    axs[0, 1].set_ylabel('Global Accuracy (%)')
+    axs[0, 1].plot(rounds, data["sign_flip"]["trust_acc"], color='#5cb85c', marker='o', linewidth=2.2, label='Proposed 4-Factor Trust FL')
+    axs[0, 1].plot(rounds, data["sign_flip"]["fedavg_acc"], color='#d9534f', marker='s', linestyle='--', linewidth=2.2, label='Standard FedAvg')
+    axs[0, 1].axvline(x=3, color='black', linestyle=':', label='Attack Injected (Round 3)')
+    axs[0, 1].set_title('(b) Model Poisoning: Sign Inversion ($\\Delta W\' = -2.5\\Delta W$)', fontsize=11, fontweight='bold')
+    axs[0, 1].set_xlabel('Communication Round')
+    axs[0, 1].set_ylabel('Global Test Accuracy (%)')
+    axs[0, 1].set_xticks(rounds)
+    axs[0, 1].set_ylim([0, 82])
     axs[0, 1].grid(True, linestyle='--', alpha=0.5)
     axs[0, 1].legend(loc='lower left', fontsize=9)
 
     # Subplot C: Gaussian Noise
-    axs[1, 0].plot(rounds, trust_noise, color='#5cb85c', marker='o', linewidth=2, label='Proposed 4-Factor Trust FL (Immune)')
-    axs[1, 0].plot(rounds, fedavg_noise, color='#d9534f', marker='s', linestyle='--', linewidth=2, label='Standard FedAvg (Vulnerable)')
-    axs[1, 0].axvline(x=5, color='black', linestyle=':', label='Attack Injected (Round 5)')
+    axs[1, 0].plot(rounds, data["weight_noise"]["trust_acc"], color='#5cb85c', marker='o', linewidth=2.2, label='Proposed 4-Factor Trust FL')
+    axs[1, 0].plot(rounds, data["weight_noise"]["fedavg_acc"], color='#d9534f', marker='s', linestyle='--', linewidth=2.2, label='Standard FedAvg')
+    axs[1, 0].axvline(x=3, color='black', linestyle=':', label='Attack Injected (Round 3)')
     axs[1, 0].set_title('(c) Random Sabotage: Gaussian Noise Injection ($\\sigma=1.0$)', fontsize=11, fontweight='bold')
-    axs[1, 0].set_xlabel('Round')
-    axs[1, 0].set_ylabel('Global Accuracy (%)')
+    axs[1, 0].set_xlabel('Communication Round')
+    axs[1, 0].set_ylabel('Global Test Accuracy (%)')
+    axs[1, 0].set_xticks(rounds)
+    axs[1, 0].set_ylim([0, 82])
     axs[1, 0].grid(True, linestyle='--', alpha=0.5)
     axs[1, 0].legend(loc='lower left', fontsize=9)
 
-    # Subplot D: Summary Bar Chart
-    attack_types = ['Clean\n(No Attack)', 'Label-Flip\nAttack', 'Sign-Inversion\nAttack', 'Gaussian\nNoise']
-    fedavg_final = [76.8, 21.2, 13.8, 26.0]
-    trust_final  = [78.0, 77.9, 78.0, 77.8]
-    
+    # Subplot D: Summary Bar Chart (Final Round R5 across all 5 scenarios)
+    attack_keys = ['clean', 'label_flip', 'sign_flip', 'weight_noise', 'free_rider']
+    attack_types = ['Clean\nBaseline', 'Label\nFlip', 'Sign\nInversion', 'Gaussian\nNoise', 'Free-\nRider']
+    fedavg_final = [data[k]["fedavg_acc"][-1] for k in attack_keys]
+    trust_final  = [data[k]["trust_acc"][-1] for k in attack_keys]
+
     x = np.arange(len(attack_types))
     w = 0.35
-    axs[1, 1].bar(x - w/2, fedavg_final, w, label='Standard FedAvg', color='#d9534f', edgecolor='black', alpha=0.85)
-    axs[1, 1].bar(x + w/2, trust_final, w, label='Proposed Trust FL', color='#5cb85c', edgecolor='black', alpha=0.85)
-    axs[1, 1].set_title('(d) Final Accuracy Retention Across All Attack Vectors', fontsize=11, fontweight='bold')
-    axs[1, 1].set_ylabel('Final Global Accuracy (%)')
+    b1 = axs[1, 1].bar(x - w/2, fedavg_final, w, label='Standard FedAvg (R5)', color='#d9534f', edgecolor='black', alpha=0.85)
+    b2 = axs[1, 1].bar(x + w/2, trust_final, w, label='Proposed Trust FL (R5)', color='#5cb85c', edgecolor='black', alpha=0.85)
+    for rect in b1:
+        h = rect.get_height()
+        axs[1, 1].annotate(f'{h:.1f}%', xy=(rect.get_x() + rect.get_width()/2, h), xytext=(0, 2),
+                           textcoords='offset points', ha='center', va='bottom', fontsize=8)
+    for rect in b2:
+        h = rect.get_height()
+        axs[1, 1].annotate(f'{h:.1f}%', xy=(rect.get_x() + rect.get_width()/2, h), xytext=(0, 2),
+                           textcoords='offset points', ha='center', va='bottom', fontsize=8, fontweight='bold')
+    axs[1, 1].set_title('(d) Final Round (R5) Accuracy Across All Threat Models', fontsize=11, fontweight='bold')
+    axs[1, 1].set_ylabel('Final Global Test Accuracy (%)')
     axs[1, 1].set_xticks(x)
     axs[1, 1].set_xticklabels(attack_types)
+    axs[1, 1].set_ylim([0, 85])
     axs[1, 1].grid(True, linestyle='--', alpha=0.5, axis='y')
-    axs[1, 1].legend(loc='upper right', fontsize=9)
+    axs[1, 1].legend(loc='lower left', fontsize=9)
 
     plt.tight_layout()
     save_path = os.path.join(OUTPUT_DIR, "figure_5_byzantine_attack_defense.png")
@@ -566,9 +579,10 @@ if __name__ == "__main__":
     plot_byzantine_attack_defense()
     plot_trust_score_trajectory()
     plot_demographic_fairness()
-    plot_dag_vs_ethereum_benchmarks()
+    # Note: DAG vs. Ganache/Traditional plots are generated by benchmark_dag_vs_traditional.py
+    # to avoid overwriting empirical Ganache results with illustrative values.
 
     print("=" * 60)
-    print(f"✅ ALL 8 FIGURES SUCCESSFULLY GENERATED IN: {OUTPUT_DIR}/")
+    print(f"✅ ALL 7 FIGURES SUCCESSFULLY GENERATED IN: {OUTPUT_DIR}/")
     print("=" * 60)
 
